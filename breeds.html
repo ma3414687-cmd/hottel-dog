@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOG CARE - السلالات</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ستايلات إضافية خاصة بصفحة السلالات */
+        .breeds-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .breed-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .breed-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .breed-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 1;
+        }
+
+        .breed-image {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+        }
+
+        .breed-info {
+            padding: 25px;
+        }
+
+        .breed-name {
+            color: var(--primary-color);
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .breed-origin {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .breed-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 20px 0;
+            padding: 15px 0;
+            border-top: 2px solid rgba(128,128,128,0.2);
+            border-bottom: 2px solid rgba(128,128,128,0.2);
+        }
+
+        .breed-stat {
+            text-align: center;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 5px;
+        }
+
+        .stat-value {
+            font-size: 18px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .breed-temperament {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .temperament-tag {
+            background: rgba(255,107,74,0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .breed-description {
+            margin: 15px 0;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .breed-link {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+
+        .breed-link:hover {
+            background: var(--secondary-color);
+            transform: translateX(-5px);
+        }
+
+        .comparison-section {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 50px 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .comparison-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(128,128,128,0.2);
+            text-align: center;
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(255,107,74,0.05);
+        }
+
+        .comparison-table i.fa-check {
+            color: #4caf50;
+            font-size: 20px;
+        }
+
+        .comparison-table i.fa-times {
+            color: #f44336;
+            font-size: 20px;
+        }
+
+        .breed-guide {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .guide-item {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .guide-item i {
+            font-size: 50px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .guide-item h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .guide-item p {
+            line-height: 1.6;
+        }
+
+        .popular-breeds {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin: 50px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .popular-breeds h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .popular-breeds p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        @media (max-width: 768px) {
+            .breed-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .comparison-table {
+                font-size: 14px;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DOG CARE</span>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="langToggle">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                    </button>
+                    <div class="color-picker">
+                        <div class="color-option" data-theme="light" onclick="changeTheme('light')"></div>
+                        <div class="color-option" data-theme="dark" onclick="changeTheme('dark')"></div>
+                        <div class="color-option" data-theme="blue" onclick="changeTheme('blue')"></div>
+                        <div class="color-option" data-theme="green" onclick="changeTheme('green')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="about.html" class="nav-link">من نحن</a></li>
+                <li><a href="services.html" class="nav-link">خدماتنا</a></li>
+                <li><a href="breeds.html" class="nav-link active">السلالات</a></li>
+                <li><a href="gallery.html" class="nav-link">معرض الصور</a></li>
+                <li><a href="training.html" class="nav-link">التدريب</a></li>
+                <li><a href="health.html" class="nav-link">الصحة</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                <li><a href="facilities.html" class="nav-link active">المرافق</a></li>
+                 <li><a href="packages.html" class="nav-link active">الحزم</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- عنوان الصفحة -->
+            <div class="hero" style="background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.pexels.com/photos/271889/pexels-photo-271889.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'); height: 300px;">
+                <div class="hero-content">
+                    <h1>سلالات الكلاب</h1>
+                    <p>تعرف على أشهر سلالات الكلاب وخصائصها لاختيار الرفيق المثالي</p>
+                </div>
+            </div>
+
+            <!-- فلتر السلالات -->
+            <div class="breeds-filter">
+                <button class="filter-btn active" onclick="filterBreeds('all')">جميع السلالات</button>
+                <button class="filter-btn" onclick="filterBreeds('small')">صغيرة</button>
+                <button class="filter-btn" onclick="filterBreeds('medium')">متوسطة</button>
+                <button class="filter-btn" onclick="filterBreeds('large')">كبيرة</button>
+                <button class="filter-btn" onclick="filterBreeds('family')">مناسبة للعائلة</button>
+                <button class="filter-btn" onclick="filterBreeds('guard')">حراسة</button>
+            </div>
+
+            <!-- شبكة السلالات -->
+            <div class="cards-grid breeds-grid">
+                <!-- الراعي الألماني -->
+                <div class="breed-card" data-size="large" data-category="guard">
+                    <span class="breed-badge">الأكثر طلباً</span>
+                    <img src="https://images.pexels.com/photos/333083/pexels-photo-333083.jpeg?auto=compress&cs=tinysrgb&w=600" alt="الراعي الألماني" class="breed-image">
+                    <div class="breed-info">
+                        <h3 class="breed-name">الراعي الألماني</h3>
+                        <div class="breed-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>ألمانيا</span>
+                        </div>
+                        <div class="breed-stats">
+                            <div class="breed-stat">
+                                <div class="stat-label">الارتفاع</div>
+                                <div class="stat-value">60-65 سم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">الوزن</div>
+                                <div class="stat-value">30-40 كجم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">العمر</div>
+                                <div class="stat-value">10-14 سنة</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">المستوى</div>
+                                <div class="stat-value">متقدم</div>
+                            </div>
+                        </div>
+                        <div class="breed-temperament">
+                            <span class="temperament-tag">ذكي</span>
+                            <span class="temperament-tag">مخلص</span>
+                            <span class="temperament-tag">شجاع</span>
+                            <span class="temperament-tag">منضبط</span>
+                            <span class="temperament-tag">يقظ</span>
+                        </div>
+                        <p class="breed-description">
+                            الراعي الألماني سلالة ذكية وقوية، معروفة بولائها وشجاعتها. مثالية للحراسة والعمل، وتحتاج إلى تدريب مستمر ونشاط يومي.
+                        </p>
+                        <a href="#" class="breed-link" onclick="showBreedDetails('german-shepherd')">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+
+                <!-- لابرادور -->
+                <div class="breed-card" data-size="large" data-category="family">
+                    <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=600" alt="لابرادور" class="breed-image">
+                    <div class="breed-info">
+                        <h3 class="breed-name">لابرادور</h3>
+                        <div class="breed-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>كندا</span>
+                        </div>
+                        <div class="breed-stats">
+                            <div class="breed-stat">
+                                <div class="stat-label">الارتفاع</div>
+                                <div class="stat-value">55-62 سم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">الوزن</div>
+                                <div class="stat-value">25-36 كجم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">العمر</div>
+                                <div class="stat-value">10-12 سنة</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">المستوى</div>
+                                <div class="stat-value">مبتدئ</div>
+                            </div>
+                        </div>
+                        <div class="breed-temperament">
+                            <span class="temperament-tag">ودود</span>
+                            <span class="temperament-tag">نشيط</span>
+                            <span class="temperament-tag">اجتماعي</span>
+                            <span class="temperament-tag">صبور</span>
+                            <span class="temperament-tag">ذكي</span>
+                        </div>
+                        <p class="breed-description">
+                            لابرادور سلالة ودودة ومحبوبة، رائعة مع العائلة والأطفال. نشيطة وتحب اللعب، سهلة التدريب ومناسبة للمبتدئين.
+                        </p>
+                        <a href="#" class="breed-link" onclick="showBreedDetails('labrador')">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+
+                <!-- هاسكي -->
+                <div class="breed-card" data-size="medium" data-category="active">
+                    <img src="https://images.pexels.com/photos/4587959/pexels-photo-4587959.jpeg?auto=compress&cs=tinysrgb&w=600" alt="هاسكي" class="breed-image">
+                    <div class="breed-info">
+                        <h3 class="breed-name">هاسكي سيبيري</h3>
+                        <div class="breed-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>سيبيريا</span>
+                        </div>
+                        <div class="breed-stats">
+                            <div class="breed-stat">
+                                <div class="stat-label">الارتفاع</div>
+                                <div class="stat-value">50-60 سم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">الوزن</div>
+                                <div class="stat-value">16-27 كجم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">العمر</div>
+                                <div class="stat-value">12-15 سنة</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">المستوى</div>
+                                <div class="stat-value">متوسط</div>
+                            </div>
+                        </div>
+                        <div class="breed-temperament">
+                            <span class="temperament-tag">مرح</span>
+                            <span class="temperament-tag">مستقل</span>
+                            <span class="temperament-tag">نشيط</span>
+                            <span class="temperament-tag">ذكي</span>
+                            <span class="temperament-tag">عنيد</span>
+                        </div>
+                        <p class="breed-description">
+                            هاسكي سيبيري سلالة جميلة ومرحة، معروفة بعيونها الزرقاء وطاقتها العالية. تحتاج إلى تمرين يومي مكثف.
+                        </p>
+                        <a href="#" class="breed-link" onclick="showBreedDetails('husky')">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+
+                <!-- جولدن -->
+                <div class="breed-card" data-size="large" data-category="family">
+                    <img src="https://images.pexels.com/photos/1490908/pexels-photo-1490908.jpeg?auto=compress&cs=tinysrgb&w=600" alt="جولدن ريتريفر" class="breed-image">
+                    <div class="breed-info">
+                        <h3 class="breed-name">جولدن ريتريفر</h3>
+                        <div class="breed-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>اسكتلندا</span>
+                        </div>
+                        <div class="breed-stats">
+                            <div class="breed-stat">
+                                <div class="stat-label">الارتفاع</div>
+                                <div class="stat-value">55-61 سم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">الوزن</div>
+                                <div class="stat-value">25-34 كجم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">العمر</div>
+                                <div class="stat-value">10-12 سنة</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">المستوى</div>
+                                <div class="stat-value">مبتدئ</div>
+                            </div>
+                        </div>
+                        <div class="breed-temperament">
+                            <span class="temperament-tag">وديع</span>
+                            <span class="temperament-tag">ذكي</span>
+                            <span class="temperament-tag">مخلص</span>
+                            <span class="temperament-tag">صبور</span>
+                            <span class="temperament-tag">اجتماعي</span>
+                        </div>
+                        <p class="breed-description">
+                            جولدن ريتريفر من أكثر السلالات المحبوبة للعائلات. يتميز بطبيعته اللطيفة وذكائه العالي وحبه للأطفال.
+                        </p>
+                        <a href="#" class="breed-link" onclick="showBreedDetails('golden')">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+
+                <!-- الشيواوا -->
+                <div class="breed-card" data-size="small" data-category="lap">
+                    <img src="Screenshot 2026-03-03 231812.png" alt="شيواوا" class="breed-image">
+                    <div class="breed-info">
+                        <h3 class="breed-name">شيواوا</h3>
+                        <div class="breed-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>المكسيك</span>
+                        </div>
+                        <div class="breed-stats">
+                            <div class="breed-stat">
+                                <div class="stat-label">الارتفاع</div>
+                                <div class="stat-value">15-23 سم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">الوزن</div>
+                                <div class="stat-value">1-3 كجم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">العمر</div>
+                                <div class="stat-value">12-20 سنة</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">المستوى</div>
+                                <div class="stat-value">متوسط</div>
+                            </div>
+                        </div>
+                        <div class="breed-temperament">
+                            <span class="temperament-tag">شجاع</span>
+                            <span class="temperament-tag">مخلص</span>
+                            <span class="temperament-tag">مرح</span>
+                            <span class="temperament-tag">يقظ</span>
+                            <span class="temperament-tag">جريء</span>
+                        </div>
+                        <p class="breed-description">
+                            الشيواوا أصغر سلالات الكلاب، لكنه يتميز بشخصية قوية وشجاعة. مناسب للشقق والصغيرة ومخلص جداً لصاحبه.
+                        </p>
+                        <a href="#" class="breed-link" onclick="showBreedDetails('chihuahua')">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+
+                <!-- البيتبول -->
+                <div class="breed-card" data-size="medium" data-category="guard">
+                    <img src="https://images.pexels.com/photos/1633522/pexels-photo-1633522.jpeg?auto=compress&cs=tinysrgb&w=600" alt="بيتبول" class="breed-image">
+                    <div class="breed-info">
+                        <h3 class="breed-name">أمريكان بيتبول</h3>
+                        <div class="breed-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الولايات المتحدة</span>
+                        </div>
+                        <div class="breed-stats">
+                            <div class="breed-stat">
+                                <div class="stat-label">الارتفاع</div>
+                                <div class="stat-value">45-53 سم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">الوزن</div>
+                                <div class="stat-value">14-27 كجم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">العمر</div>
+                                <div class="stat-value">12-16 سنة</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">المستوى</div>
+                                <div class="stat-value">متقدم</div>
+                            </div>
+                        </div>
+                        <div class="breed-temperament">
+                            <span class="temperament-tag">قوي</span>
+                            <span class="temperament-tag">مخلص</span>
+                            <span class="temperament-tag">شجاع</span>
+                            <span class="temperament-tag">واثق</span>
+                            <span class="temperament-tag">نشيط</span>
+                        </div>
+                        <p class="breed-description">
+                            البيتبول سلالة قوية تحتاج إلى مالك ذو خبرة. مع التدريب المناسب، يمكن أن يكون كلباً عائلياً رائعاً ومخلصاً جداً.
+                        </p>
+                        <a href="#" class="breed-link" onclick="showBreedDetails('pitbull')">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+
+                <!-- المالتيز -->
+                <div class="breed-card" data-size="small" data-category="lap">
+                    <img src="Screenshot 2026-03-03 232106.png" alt="مالتيز" class="breed-image">
+                    <div class="breed-info">
+                        <h3 class="breed-name">مالتيز</h3>
+                        <div class="breed-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>مالطا</span>
+                        </div>
+                        <div class="breed-stats">
+                            <div class="breed-stat">
+                                <div class="stat-label">الارتفاع</div>
+                                <div class="stat-value">20-25 سم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">الوزن</div>
+                                <div class="stat-value">3-4 كجم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">العمر</div>
+                                <div class="stat-value">12-15 سنة</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">المستوى</div>
+                                <div class="stat-value">مبتدئ</div>
+                            </div>
+                        </div>
+                        <div class="breed-temperament">
+                            <span class="temperament-tag">لطيف</span>
+                            <span class="temperament-tag">مرح</span>
+                            <span class="temperament-tag">ذكي</span>
+                            <span class="temperament-tag">اجتماعي</span>
+                            <span class="temperament-tag">محب</span>
+                        </div>
+                        <p class="breed-description">
+                            المالتيز كلب صغير وأنيق، يتميز بفرائه الأبيض الطويل. مناسب جداً للشقق والحياة الداخلية، ومثالي لكبار السن.
+                        </p>
+                        <a href="#" class="breed-link" onclick="showBreedDetails('maltese')">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+
+                <!-- الدوبرمان -->
+                <div class="breed-card" data-size="large" data-category="guard">
+                    <img src="Screenshot 2026-03-03 232439.png" alt="دوبرمان" class="breed-image">
+                    <div class="breed-info">
+                        <h3 class="breed-name">دوبرمان</h3>
+                        <div class="breed-origin">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>ألمانيا</span>
+                        </div>
+                        <div class="breed-stats">
+                            <div class="breed-stat">
+                                <div class="stat-label">الارتفاع</div>
+                                <div class="stat-value">63-72 سم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">الوزن</div>
+                                <div class="stat-value">32-45 كجم</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">العمر</div>
+                                <div class="stat-value">10-13 سنة</div>
+                            </div>
+                            <div class="breed-stat">
+                                <div class="stat-label">المستوى</div>
+                                <div class="stat-value">متقدم</div>
+                            </div>
+                        </div>
+                        <div class="breed-temperament">
+                            <span class="temperament-tag">يقظ</span>
+                            <span class="temperament-tag">شجاع</span>
+                            <span class="temperament-tag">مخلص</span>
+                            <span class="temperament-tag">ذكي</span>
+                            <span class="temperament-tag">سريع</span>
+                        </div>
+                        <p class="breed-description">
+                            الدوبرمان سلالة ذكية وقوية، معروفة بسرعتها ويقظتها. ممتازة للحراسة وتحتاج إلى تدريب مكثف واهتمام كبير.
+                        </p>
+                        <a href="#" class="breed-link" onclick="showBreedDetails('doberman')">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- دليل اختيار السلالة المناسبة -->
+            <h2 class="section-title">كيف تختار السلالة المناسبة؟</h2>
+            <div class="breed-guide">
+                <div class="guide-item">
+                    <i class="fas fa-home"></i>
+                    <h3>حسب المساحة</h3>
+                    <p>إذا كنت تعيش في شقة صغيرة، اختر سلالات صغيرة مثل الشيواوا أو المالتيز. للمنازل الكبيرة، يمكنك اختيار سلالات أكبر مثل اللابرادور.</p>
+                </div>
+                <div class="guide-item">
+                    <i class="fas fa-child"></i>
+                    <h3>مع الأطفال</h3>
+                    <p>للعائلات التي لديها أطفال، اختر سلالات صبورة ولطيفة مثل الجولدن ريتريفر واللابرادور.</p>
+                </div>
+                <div class="guide-item">
+                    <i class="fas fa-clock"></i>
+                    <h3>حسب وقتك</h3>
+                    <p>بعض السلالات تحتاج إلى وقت كبير للتمرين والرعاية مثل الهاسكي، بينما أخرى أقل احتياجاً مثل الشيواوا.</p>
+                </div>
+                <div class="guide-item">
+                    <i class="fas fa-dumbbell"></i>
+                    <h3>مستوى الخبرة</h3>
+                    <p>للمبتدئين، اختر سلالات سهلة التدريب مثل اللابرادور. للمربين المحترفين، يمكن تجربة سلالات مثل الدوبرمان.</p>
+                </div>
+            </div>
+
+            <!-- مقارنة بين السلالات -->
+            <div class="comparison-section">
+                <h2 class="section-title">مقارنة بين السلالات</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>السلالة</th>
+                            <th>الحجم</th>
+                            <th>التدريب</th>
+                            <th>مع الأطفال</th>
+                            <th>النشاط</th>
+                            <th>العمر</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>الراعي الألماني</strong></td>
+                            <td>كبير</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td>عالٍ</td>
+                            <td>10-14 سنة</td>
+                        </tr>
+                        <tr>
+                            <td><strong>لابرادور</strong></td>
+                            <td>كبير</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td>عالٍ</td>
+                            <td>10-12 سنة</td>
+                        </tr>
+                        <tr>
+                            <td><strong>هاسكي</strong></td>
+                            <td>متوسط</td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td>عالٍ جداً</td>
+                            <td>12-15 سنة</td>
+                        </tr>
+                        <tr>
+                            <td><strong>جولدن ريتريفر</strong></td>
+                            <td>كبير</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td>متوسط</td>
+                            <td>10-12 سنة</td>
+                        </tr>
+                        <tr>
+                            <td><strong>شيواوا</strong></td>
+                            <td>صغير</td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td>منخفض</td>
+                            <td>12-20 سنة</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- أشهر السلالات -->
+            <div class="popular-breeds">
+                <h2>أشهر السلالات في المملكة</h2>
+                <p>اكتشف أكثر السلالات طلباً وشعبية في السعودية وخصائصها المميزة</p>
+                <a href="contact.html" class="btn" style="background: white; color: var(--primary-color);">استشر خبيراً لاختيار السلالة</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن DOG CARE</h3>
+                    <p>نحن نقدم أفضل رعاية للكلاب منذ 2008. فريقنا من المحترفين يضمن سعادة وصحة كلبك.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="breeds.html">السلالات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +966 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@dogcare.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="

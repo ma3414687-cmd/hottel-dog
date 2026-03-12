@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOG CARE - التدريب</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ستايلات إضافية خاصة بصفحة التدريب */
+        .training-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/333083/pexels-photo-333083.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .training-programs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .program-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .program-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .program-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(255,107,74,0.4);
+        }
+
+        .program-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .program-content {
+            padding: 30px;
+        }
+
+        .program-title {
+            color: var(--primary-color);
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .program-level {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .level-badge {
+            background: rgba(255,107,74,0.1);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .program-features {
+            margin: 20px 0;
+            list-style: none;
+        }
+
+        .program-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .program-features i {
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        .program-price {
+            font-size: 32px;
+            color: var(--primary-color);
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .program-price small {
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.7;
+        }
+
+        .program-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .program-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* جدول التدريبات */
+        .schedule-section {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+
+        .schedule-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+
+        .schedule-tab {
+            padding: 12px 30px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .schedule-tab:hover,
+        .schedule-tab.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .schedule-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        .schedule-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(128,128,128,0.2);
+            text-align: center;
+        }
+
+        .schedule-table tr:hover {
+            background: rgba(255,107,74,0.05);
+        }
+
+        .schedule-table .available {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .schedule-table .limited {
+            color: #ff9800;
+            font-weight: bold;
+        }
+
+        .schedule-table .full {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .book-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .book-btn:hover:not(:disabled) {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .book-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        /* نصائح التدريب */
+        .tips-section {
+            margin: 60px 0;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .tip-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .tip-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .tip-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,107,74,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 35px;
+            color: var(--primary-color);
+        }
+
+        .tip-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .tip-card p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .tip-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+
+        .tip-link:hover {
+            gap: 10px;
+        }
+
+        /* المدربين */
+        .trainers-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin: 60px 0;
+            color: white;
+        }
+
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .trainer-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            border: 2px solid rgba(255,255,255,0.2);
+            transition: all 0.3s;
+        }
+
+        .trainer-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .trainer-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid white;
+            margin: 0 auto 20px;
+            overflow: hidden;
+        }
+
+        .trainer-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .trainer-name {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .trainer-title {
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .trainer-specialty {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .trainer-specialty span {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* الأسئلة الشائعة */
+        .faq-section {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid rgba(128,128,128,0.2);
+            padding: 20px 0;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-question h3 {
+            font-size: 18px;
+            color: var(--primary-color);
+        }
+
+        .faq-question i {
+            font-size: 20px;
+            transition: transform 0.3s;
+        }
+
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-right: 20px;
+        }
+
+        .faq-answer.show {
+            max-height: 200px;
+            margin-top: 15px;
+        }
+
+        .faq-answer p {
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .schedule-table {
+                font-size: 14px;
+            }
+            
+            .schedule-table th,
+            .schedule-table td {
+                padding: 10px 5px;
+            }
+            
+            .program-price {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DOG CARE</span>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="langToggle">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                    </button>
+                    <div class="color-picker">
+                        <div class="color-option" data-theme="light" onclick="changeTheme('light')"></div>
+                        <div class="color-option" data-theme="dark" onclick="changeTheme('dark')"></div>
+                        <div class="color-option" data-theme="blue" onclick="changeTheme('blue')"></div>
+                        <div class="color-option" data-theme="green" onclick="changeTheme('green')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="about.html" class="nav-link">من نحن</a></li>
+                <li><a href="services.html" class="nav-link">خدماتنا</a></li>
+                <li><a href="breeds.html" class="nav-link">السلالات</a></li>
+                <li><a href="gallery.html" class="nav-link">معرض الصور</a></li>
+                <li><a href="training.html" class="nav-link active">التدريب</a></li>
+                <li><a href="health.html" class="nav-link">الصحة</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                <li><a href="facilities.html" class="nav-link active">المرافق</a></li>
+                 <li><a href="packages.html" class="nav-link active">الحزم</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- عنوان الصفحة -->
+            <div class="training-header">
+                <div class="hero-content">
+                    <h1>برامج التدريب</h1>
+                    <p>نقدم أفضل برامج التدريب لتعزيز سلوك كلبك وتطوير مهاراته</p>
+                </div>
+            </div>
+
+            <!-- برامج التدريب -->
+            <h2 class="section-title">برامجنا التدريبية</h2>
+            <div class="training-programs">
+                <!-- برنامج الطاعة الأساسية -->
+                <div class="program-card">
+                    <span class="program-badge">الأكثر طلباً</span>
+                    <img src="https://images.pexels.com/photos/333083/pexels-photo-333083.jpeg?auto=compress&cs=tinysrgb&w=600" alt="تدريب الطاعة" class="program-image">
+                    <div class="program-content">
+                        <h3 class="program-title">تدريب الطاعة الأساسية</h3>
+                        <div class="program-level">
+                            <span class="level-badge">للمبتدئين</span>
+                            <span class="level-badge">8 حصص</span>
+                        </div>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check-circle"></i> تعليم الأوامر الأساسية (اجلس، مكان، تعال)</li>
+                            <li><i class="fas fa-check-circle"></i> المشي بالمقود بدون شد</li>
+                            <li><i class="fas fa-check-circle"></i> التوقف عند الأمر</li>
+                            <li><i class="fas fa-check-circle"></i> التعامل مع الزوار</li>
+                            <li><i class="fas fa-check-circle"></i> تدريب على النظافة</li>
+                            <li><i class="fas fa-check-circle"></i> شهادة إتمام معتمدة</li>
+                        </ul>
+                        <div class="program-price">
+                            1200 <small>ريال</small>
+                        </div>
+                        <button class="program-btn" onclick="location.href='contact.html'">احجز الآن</button>
+                    </div>
+                </div>
+
+                <!-- برنامج التدريب المتقدم -->
+                <div class="program-card">
+                    <img src="https://images.pexels.com/photos/1633522/pexels-photo-1633522.jpeg?auto=compress&cs=tinysrgb&w=600" alt="تدريب متقدم" class="program-image">
+                    <div class="program-content">
+                        <h3 class="program-title">التدريب المتقدم</h3>
+                        <div class="program-level">
+                            <span class="level-badge">متوسط</span>
+                            <span class="level-badge">12 حصة</span>
+                        </div>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check-circle"></i> خفة الحركة (Agility)</li>
+                            <li><i class="fas fa-check-circle"></i> البحث عن الأشياء</li>
+                            <li><i class="fas fa-check-circle"></i> الأوامر عن بعد</li>
+                            <li><i class="fas fa-check-circle"></i> التدريب بدون مقود</li>
+                            <li><i class="fas fa-check-circle"></i> الحيل المتقدمة</li>
+                            <li><i class="fas fa-check-circle"></i> المشاركة في المسابقات</li>
+                        </ul>
+                        <div class="program-price">
+                            1800 <small>ريال</small>
+                        </div>
+                        <button class="program-btn" onclick="location.href='contact.html'">احجز الآن</button>
+                    </div>
+                </div>
+
+                <!-- برنامج تعديل السلوك -->
+                <div class="program-card">
+                    <span class="program-badge">استشارة مجانية</span>
+                    <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=600" alt="تعديل السلوك" class="program-image">
+                    <div class="program-content">
+                        <h3 class="program-title">تعديل السلوك</h3>
+                        <div class="program-level">
+                            <span class="level-badge">لجميع المستويات</span>
+                            <span class="level-badge">10 حصص</span>
+                        </div>
+                        <ul class="program-features">
+                            <li><i class="fas fa-check-circle"></i> علاج النباح المفرط</li>
+                            <li><i class="fas fa-check-circle"></i> التخلص من العض</li>
+                            <li><i class="fas fa-check-circle"></i> علاج الخوف والقلق</li>
+                            <li><i class="fas fa-check-circle"></i> التغلب على العدوانية</li>
+                            <li><i class="fas fa-check-circle"></i> علاج قلق الانفصال</li>
+                            <li><i class="fas fa-check-circle"></i> متابعة منزلية</li>
+                        </ul>
+                        <div class="program-price">
+                            1500 <small>ريال</small>
+                        </div>
+                        <button class="program-btn" onclick="location.href='contact.html'">احجز الآن</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول المواعيد -->
+            <section class="schedule-section">
+                <h2 class="section-title">جدول المواعيد المتاحة</h2>
+                <div class="schedule-tabs">
+                    <button class="schedule-tab active" onclick="showSchedule('beginner')">المبتدئين</button>
+                    <button class="schedule-tab" onclick="showSchedule('advanced')">المتقدم</button>
+                    <button class="schedule-tab" onclick="showSchedule('behavior')">تعديل السلوك</button>
+                </div>
+
+                <table class="schedule-table" id="scheduleTable">
+                    <thead>
+                        <tr>
+                            <th>اليوم</th>
+                            <th>التاريخ</th>
+                            <th>الوقت</th>
+                            <th>المدرب</th>
+                            <th>المقاعد</th>
+                            <th>الحجز</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>السبت</td>
+                            <td>2024-03-16</td>
+                            <td>10:00 - 11:30</td>
+                            <td>محمد القحطاني</td>
+                            <td class="available">متاح (5 مقاعد)</td>
+                            <td><button class="book-btn" onclick="bookSession(this)">احجز</button></td>
+                        </tr>
+                        <tr>
+                            <td>السبت</td>
+                            <td>2024-03-16</td>
+                            <td>16:00 - 17:30</td>
+                            <td>أحمد العمري</td>
+                            <td class="limited">محدود (2 مقاعد)</td>
+                            <td><button class="book-btn" onclick="bookSession(this)">احجز</button></td>
+                        </tr>
+                        <tr>
+                            <td>الأحد</td>
+                            <td>2024-03-17</td>
+                            <td>09:00 - 10:30</td>
+                            <td>سارة الحربي</td>
+                            <td class="available">متاح (4 مقاعد)</td>
+                            <td><button class="book-btn" onclick="bookSession(this)">احجز</button></td>
+                        </tr>
+                        <tr>
+                            <td>الأحد</td>
+                            <td>2024-03-17</td>
+                            <td>17:00 - 18:30</td>
+                            <td>محمد القحطاني</td>
+                            <td class="full">مكتمل</td>
+                            <td><button class="book-btn" disabled>غير متاح</button></td>
+                        </tr>
+                        <tr>
+                            <td>الاثنين</td>
+                            <td>2024-03-18</td>
+                            <td>11:00 - 12:30</td>
+                            <td>أحمد العمري</td>
+                            <td class="available">متاح (6 مقاعد)</td>
+                            <td><button class="book-btn" onclick="bookSession(this)">احجز</button></td>
+                        </tr>
+                        <tr>
+                            <td>الثلاثاء</td>
+                            <td>2024-03-19</td>
+                            <td>15:00 - 16:30</td>
+                            <td>سارة الحربي</td>
+                            <td class="limited">محدود (1 مقعد)</td>
+                            <td><button class="book-btn" onclick="bookSession(this)">احجز</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- نصائح التدريب -->
+            <section class="tips-section">
+                <h2 class="section-title">نصائح ذهبية للتدريب</h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>التوقيت المناسب</h3>
+                        <p>اختر وقت يكون فيه كلبك هادئاً وجائعاً قليلاً لزيادة التركيز. يفضل التدريب قبل الوجبات بـ 30 دقيقة.</p>
+                        <a href="#" class="tip-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-candy"></i>
+                        </div>
+                        <h3>المكافآت الفعالة</h3>
+                        <p>استخدم مكافآت صغيرة ولذيذة. قطع صغيرة من الدجاج أو الجبن أو مكافآت خاصة من متجر الحيوانات.</p>
+                        <a href="#" class="tip-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-redo-alt"></i>
+                        </div>
+                        <h3>التكرار والثبات</h3>
+                        <p>كرر الأوامر بنفس الطريقة والكلمات. التغيير يربك الكلب. جلسات قصيرة 10-15 دقيقة أفضل من جلسة طويلة.</p>
+                        <a href="#" class="tip-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>الصبر والحب</h3>
+                        <p>لا تعاقب كلبك على الأخطاء. كن صبوراً واحتفل بكل تقدم صغير. الثناء والتشجيع يصنعان المعجزات.</p>
+                        <a href="#" class="tip-link">اقرأ المزيد <i class="fas fa-arrow-left"></i></a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- المدربين -->
+            <section class="trainers-section">
+                <h2 style="color: white; text-align: center; font-size: 36px; margin-bottom: 10px;">مدربينا المحترفين</h2>
+                <p style="color: white; text-align: center; font-size: 18px; margin-bottom: 40px;">نخبة من أفضل مدربي الكلاب في المملكة</p>
+                <div class="trainers-grid">
+                    <div class="trainer-card">
+                        <div class="trainer-img">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="محمد القحطاني">
+                        </div>
+                        <h3 class="trainer-name">محمد القحطاني</h3>
+                        <p class="trainer-title">مدرب محترف - 12 سنة خبرة</p>
+                        <div class="trainer-specialty">
+                            <span>تدريب الطاعة</span>
+                            <span>تعديل السلوك</span>
+                            <span>خفة الحركة</span>
+                        </div>
+                    </div>
+                    <div class="trainer-card">
+                        <div class="trainer-img">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="سارة الحربي">
+                        </div>
+                        <h3 class="trainer-name">سارة الحربي</h3>
+                        <p class="trainer-title">أخصائية سلوك - 8 سنوات خبرة</p>
+                        <div class="trainer-specialty">
+                            <span>السلوك العدواني</span>
+                            <span>قلق الانفصال</span>
+                            <span>تدريب الجراء</span>
+                        </div>
+                    </div>
+                    <div class="trainer-card">
+                        <div class="trainer-img">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="أحمد العمري">
+                        </div>
+                        <h3 class="trainer-name">أحمد العمري</h3>
+                        <p class="trainer-title">مدرب متقدم - 10 سنوات خبرة</p>
+                        <div class="trainer-specialty">
+                            <span>المسابقات</span>
+                            <span>الكلاب العاملة</span>
+                            <span>الحيل المتقدمة</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الأسئلة الشائعة -->
+            <section class="faq-section">
+                <h2 class="section-title">الأسئلة الشائعة</h2>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>من أي عمر يمكن بدء تدريب الكلب؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>يمكن بدء التدريب الأساسي من عمر 8 أسابيع. الجراء في هذا العمر قادرة على تعلم الأوامر البسيطة. التدريب المبكر يساعد في بناء سلوك جيد مدى الحياة.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>كم تستغرق جلسة التدريب؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>جلسات التدريب الفردية تستغرق 45-60 دقيقة. للتدريب المنزلي، يفضل جلسات قصيرة 10-15 دقيقة عدة مرات في اليوم للحصول على أفضل النتائج.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>متى أرى نتائج التدريب؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>الأوامر الأساسية قد تظهر خلال 1-2 أسبوع مع الممارسة اليومية. البرامج الكاملة تستغرق 4-8 أسابيع حسب قدرات الكلب والتزامك بالتدريب المنزلي.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>هل يمكن تدريب الكلاب الكبيرة في السن؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>نعم، يمكن تدريب الكلاب في أي عمر. الكلاب الكبيرة قد تحتاج وقتاً أطول قليلاً، لكنها بالتأكيد قادرة على التعلم. "العلم في الصغر كالنقش على الحجر، وفي الكبر كالنقش على الماء" لكنه ممكن.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <h3>ماذا أحضر لجلسة التدريب؟</h3>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>مقود عادي (بدون مقود قابل للسحب)، مكافآت يحبها كلبك، لعبة مفضلة، كيس للمكافآت، وشهادة التطعيمات. سنوفر باقي المستلزمات.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- عرض خاص -->
+            <div style="background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); padding: 60px 40px; border-radius: 30px; margin: 60px 0; color: white; text-align: center;">
+                <h2 style="font-size: 36px; margin-bottom: 20px;">عرض خاص للمشتركين الجدد</h2>
+                <p style="font-size: 18px; margin-bottom: 30px; max-width: 700px; margin-left: auto; margin-right: auto;">احصل على جلسة تدريب مجانية عند الاشتراك في أي برنامج تدريبي</p>
+                <a href="contact.html" class="btn" style="background: white; color: var(--primary-color);">احجز استشارتك المجانية</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن DOG CARE</h3>
+                    <p>نحن نقدم أفضل رعاية للكلاب منذ 2008. فريقنا من المحترفين يضمن سعادة وصحة كلبك.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="breeds.html">السلالات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +966 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@dogcare.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2024 DOG CARE</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // تبديل جدول المواعيد
+        function showSchedule(level) {
+            const tabs = document.querySelectorAll('.schedule-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // هنا يمكن تغيير بيانات الجدول حسب المستوى
+            // للتبسيط، نترك الجدول كما هو
+        }
+
+        // حجز الجلسة
+        function bookSession(btn) {
+            if(confirm('هل تريد تأكيد الحجز؟')) {
+                btn.textContent = 'تم الحجز';
+                btn.style.background = '#4caf50';
+                btn.disabled = true;
+                alert('تم حجز الموعد بنجاح! سنتواصل معك قريباً لتأكيد الحجز.');
+            }
+        }
+
+        // فتح وإغلاق الأسئلة الشائعة
+        function toggleFaq(element) {
+            element.classList.toggle('active');
+            const answer = element.nextElementSibling;
+            answer.classList.toggle('show');
+        }
+
+        // تفعيل أول سؤال FAQ
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstFaq = document.querySelector('.faq-question');
+            if(firstFaq) {
+                firstFaq.classList.add('active');
+                firstFaq.nextElementSibling.classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>

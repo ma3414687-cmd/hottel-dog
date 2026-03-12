@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOG CARE - المرافق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff6b4a;
+            --secondary-color: #4a90e2;
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #f5f5f5;
+            --header-bg: linear-gradient(135deg, #ff6b4a, #ff9a5a);
+        }
+
+        [data-theme="dark"] {
+            --primary-color: #ff8a6c;
+            --secondary-color: #6ba9ff;
+            --bg-color: #1a1a1a;
+            --text-color: #ffffff;
+            --card-bg: #2d2d2d;
+            --header-bg: linear-gradient(135deg, #2d2d2d, #404040);
+        }
+
+        [data-theme="blue"] {
+            --primary-color: #0059b3;
+            --secondary-color: #00a3b3;
+            --bg-color: #e6f3ff;
+            --text-color: #003366;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #0059b3, #00a3b3);
+        }
+
+        [data-theme="green"] {
+            --primary-color: #2e7d32;
+            --secondary-color: #4caf50;
+            --bg-color: #f0f7e8;
+            --text-color: #1b5e20;
+            --card-bg: #ffffff;
+            --header-bg: linear-gradient(135deg, #2e7d32, #4caf50);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: var(--header-bg);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 40px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .control-btn {
+            background: rgba(255,255,255,0.25);
+            border: 2px solid rgba(255,255,255,0.5);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .control-btn:hover {
+            background: rgba(255,255,255,0.4);
+            transform: translateY(-2px);
+        }
+
+        .color-picker {
+            display: flex;
+            gap: 8px;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 15px;
+            border-radius: 40px;
+        }
+
+        .color-option {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid white;
+            transition: all 0.3s;
+        }
+
+        .color-option:hover {
+            transform: scale(1.2);
+        }
+
+        .color-option[data-theme="light"] { background: linear-gradient(135deg, #ff6b4a, #ff9a5a); }
+        .color-option[data-theme="dark"] { background: linear-gradient(135deg, #2d2d2d, #404040); }
+        .color-option[data-theme="blue"] { background: linear-gradient(135deg, #0059b3, #00a3b3); }
+        .color-option[data-theme="green"] { background: linear-gradient(135deg, #2e7d32, #4caf50); }
+
+        /* Navigation */
+        .navbar {
+            background: var(--card-bg);
+            padding: 15px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-color);
+            text-decoration: none;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/271889/pexels-photo-271889.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin: 30px 0;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        /* Facilities Grid */
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .facility-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .facility-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .facility-content {
+            padding: 30px;
+        }
+
+        .facility-title {
+            color: var(--primary-color);
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        .facility-location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-color);
+            opacity: 0.7;
+            margin-bottom: 15px;
+        }
+
+        .facility-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .feature-tag {
+            background: rgba(255,107,74,0.1);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .facility-description {
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .facility-stats {
+            display: flex;
+            gap: 30px;
+            margin: 20px 0;
+            padding: 20px 0;
+            border-top: 2px solid rgba(128,128,128,0.2);
+            border-bottom: 2px solid rgba(128,128,128,0.2);
+        }
+
+        .stat-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        .facility-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .facility-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin: 60px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-box {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-box i {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-text {
+            font-size: 18px;
+            opacity: 0.9;
+        }
+
+        /* Reservation Section */
+        .reservation-section {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+
+        .reservation-form {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .reservation-btn {
+            grid-column: span 3;
+            padding: 18px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .reservation-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .feature-box i {
+            font-size: 50px;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-box h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        .feature-box p {
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials-section {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-color);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-header img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .testimonial-name {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .testimonial-rating {
+            color: #ffc107;
+            margin: 10px 0;
+        }
+
+        .testimonial-text {
+            line-height: 1.6;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--card-bg);
+            margin-top: 80px;
+            padding: 60px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: var(--text-color);
+            text-decoration: none;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-color);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 2px solid var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .facilities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .reservation-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .reservation-btn {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DOG CARE</span>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="langToggle">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                    </button>
+                    <div class="color-picker">
+                        <div class="color-option" data-theme="light" onclick="changeTheme('light')"></div>
+                        <div class="color-option" data-theme="dark" onclick="changeTheme('dark')"></div>
+                        <div class="color-option" data-theme="blue" onclick="changeTheme('blue')"></div>
+                        <div class="color-option" data-theme="green" onclick="changeTheme('green')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="about.html" class="nav-link">من نحن</a></li>
+                <li><a href="services.html" class="nav-link">خدماتنا</a></li>
+                <li><a href="breeds.html" class="nav-link">السلالات</a></li>
+                <li><a href="gallery.html" class="nav-link">معرض الصور</a></li>
+                <li><a href="training.html" class="nav-link">التدريب</a></li>
+                <li><a href="health.html" class="nav-link">الصحة</a></li>
+                <li><a href="facilities.html" class="nav-link active">المرافق</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                 <li><a href="packages.html" class="nav-link active">الحزم</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div>
+                    <h1>مرافقنا</h1>
+                    <p>أفضل المرافق المجهزة خصيصاً لراحة وسعادة كلبك</p>
+                </div>
+            </div>
+
+            <!-- مميزاتنا -->
+            <div class="features-grid">
+                <div class="feature-box">
+                    <i class="fas fa-wind"></i>
+                    <h3>تكييف مركزي</h3>
+                    <p>جميع المرافق مكيفة على مدار الساعة لراحة كلبك</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-video"></i>
+                    <h3>مراقبة 24/7</h3>
+                    <p>كاميرات مراقبة لمتابعة كلبك في أي وقت</p>
+                </div>
+                <div class="feature-box">
+                    <i class="fas fa-broom"></i>
+                    <h3>نظافة وتعقيم</h3>
+                    <p>تعقيم يومي لجميع المرافق للحفاظ على صحة الكلاب</p>
+                </div>
+            </div>
+
+            <!-- المرافق -->
+            <div class="facilities-grid">
+                <!-- فندق الكلاب -->
+                <div class="facility-card">
+                    <img src="https://images.pexels.com/photos/1333076/pexels-photo-1333076.jpeg?auto=compress&cs=tinysrgb&w=600" alt="فندق الكلاب" class="facility-image">
+                    <div class="facility-content">
+                        <h3 class="facility-title">فندق الكلاب الفاخر</h3>
+                        <div class="facility-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الفرع الرئيسي - الرياض</span>
+                        </div>
+                        <div class="facility-features">
+                            <span class="feature-tag">غرف مكيفة</span>
+                            <span class="feature-tag">تلفزيون</span>
+                            <span class="feature-tag">موسيقى هادئة</span>
+                            <span class="feature-tag">تمشية يومية</span>
+                            <span class="feature-tag">3 وجبات</span>
+                        </div>
+                        <p class="facility-description">
+                            فندق 5 نجوم للكلاب مع غرف فاخرة مجهزة بالكامل. نوفر رعاية على مدار الساعة مع فريق متخصص.
+                        </p>
+                        <div class="facility-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">50+</div>
+                                <div class="stat-label">غرفة</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">24/7</div>
+                                <div class="stat-label">رعاية</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">5⭐</div>
+                                <div class="stat-label">خدمة</div>
+                            </div>
+                        </div>
+                        <button class="facility-btn" onclick="location.href='contact.html'">احجز الآن</button>
+                    </div>
+                </div>
+
+                <!-- منطقة اللعب -->
+                <div class="facility-card">
+                    <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=600" alt="منطقة اللعب" class="facility-image">
+                    <div class="facility-content">
+                        <h3 class="facility-title">منطقة اللعب المفتوحة</h3>
+                        <div class="facility-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الفرع الرئيسي - الرياض</span>
+                        </div>
+                        <div class="facility-features">
+                            <span class="feature-tag">مساحة 1000م</span>
+                            <span class="feature-tag">عشب طبيعي</span>
+                            <span class="feature-tag">ألعاب تفاعلية</span>
+                            <span class="feature-tag">مسبح</span>
+                            <span class="feature-tag">مظلات</span>
+                        </div>
+                        <p class="facility-description">
+                            أكبر منطقة لعب مفتوحة للكلاب في الرياض. مسطحات خضراء وألعاب تفاعلية ومسبح للكلاب.
+                        </p>
+                        <div class="facility-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">1000م</div>
+                                <div class="stat-label">مساحة</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">5</div>
+                                <div class="stat-label">مشرفين</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">20+</div>
+                                <div class="stat-label">لعبة</div>
+                            </div>
+                        </div>
+                        <button class="facility-btn" onclick="location.href='contact.html'">احجز زيارة</button>
+                    </div>
+                </div>
+
+                <!-- المركز الطبي -->
+                <div class="facility-card">
+                    <img src="https://images.pexels.com/photos/406014/pexels-photo-406014.jpeg?auto=compress&cs=tinysrgb&w=600" alt="المركز الطبي" class="facility-image">
+                    <div class="facility-content">
+                        <h3 class="facility-title">المركز الطبي البيطري</h3>
+                        <div class="facility-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الفرع الرئيسي - الرياض</span>
+                        </div>
+                        <div class="facility-features">
+                            <span class="feature-tag">غرف عمليات</span>
+                            <span class="feature-tag">أشعة</span>
+                            <span class="feature-tag">تحاليل</span>
+                            <span class="feature-tag">صيدلية</span>
+                            <span class="feature-tag">عناية مركزة</span>
+                        </div>
+                        <p class="facility-description">
+                            مركز طبي متكامل بأحدث الأجهزة وفريق بيطري متخصص على مدار الساعة.
+                        </p>
+                        <div class="facility-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">10</div>
+                                <div class="stat-label">أطباء</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">24/7</div>
+                                <div class="stat-label">طوارئ</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">5</div>
+                                <div class="stat-label">عمليات</div>
+                            </div>
+                        </div>
+                        <button class="facility-btn" onclick="location.href='contact.html'">احجز موعد</button>
+                    </div>
+                </div>
+
+                <!-- مركز التدريب -->
+                <div class="facility-card">
+                    <img src="https://images.pexels.com/photos/333083/pexels-photo-333083.jpeg?auto=compress&cs=tinysrgb&w=600" alt="مركز التدريب" class="facility-image">
+                    <div class="facility-content">
+                        <h3 class="facility-title">مركز التدريب المتطور</h3>
+                        <div class="facility-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الفرع الرئيسي - الرياض</span>
+                        </div>
+                        <div class="facility-features">
+                            <span class="feature-tag">مضمار حواجز</span>
+                            <span class="feature-tag">صالة مغلقة</span>
+                            <span class="feature-tag">معدات تدريب</span>
+                            <span class="feature-tag">كاميرات</span>
+                            <span class="feature-tag">غرفة مراقبة</span>
+                        </div>
+                        <p class="facility-description">
+                            أحدث مركز تدريب في المنطقة مع مضمار حواجز احترافي وصالة مغلقة مجهزة بالكامل.
+                        </p>
+                        <div class="facility-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">500م</div>
+                                <div class="stat-label">مساحة</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">6</div>
+                                <div class="stat-label">مدربين</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">15</div>
+                                <div class="stat-label">جهاز</div>
+                            </div>
+                        </div>
+                        <button class="facility-btn" onclick="location.href='contact.html'">استشر مدرب</button>
+                    </div>
+                </div>
+
+                <!-- صالون التجميل -->
+                <div class="facility-card">
+                    <img src="" alt="صالون التجميل" class="facility-image">
+                    <div class="facility-content">
+                        <h3 class="facility-title">صالون التجميل الفاخر</h3>
+                        <div class="facility-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>جميع الفروع</span>
+                        </div>
+                        <div class="facility-features">
+                            <span class="feature-tag">قص وتشذيب</span>
+                            <span class="feature-tag">حمام علاجي</span>
+                            <span class="feature-tag">مساج</span>
+                            <span class="feature-tag">عناية بالأظافر</span>
+                            <span class="feature-tag">عطور خاصة</span>
+                        </div>
+                        <p class="facility-description">
+                            صالون تجميل فاخر بأحدث المعدات ومنتجات العناية الأصلية الآمنة على الكلاب.
+                        </p>
+                        <div class="facility-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">4</div>
+                                <div class="stat-label">خبراء</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">30+</div>
+                                <div class="stat-label">خدمة</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">⭐5</div>
+                                <div class="stat-label">تقييم</div>
+                            </div>
+                        </div>
+                        <button class="facility-btn" onclick="location.href='contact.html'">احجز موعد</button>
+                    </div>
+                </div>
+
+                <!-- منطقة العزل الصحي -->
+                <div class="facility-card">
+                    <img src="https://images.pexels.com/photos/57627/chihuahua-dog-puppy-mexican-57627.jpeg?auto=compress&cs=tinysrgb&w=600" alt="العزل الصحي" class="facility-image">
+                    <div class="facility-content">
+                        <h3 class="facility-title">جناح العزل الصحي</h3>
+                        <div class="facility-location">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>الفرع الرئيسي - الرياض</span>
+                        </div>
+                        <div class="facility-features">
+                            <span class="feature-tag">غرف معقمة</span>
+                            <span class="feature-tag">تهوية منفصلة</span>
+                            <span class="feature-tag">معدات مخصصة</span>
+                            <span class="feature-tag">فريق متخصص</span>
+                            <span class="feature-tag">متابعة 24/7</span>
+                        </div>
+                        <p class="facility-description">
+                            جناح عزل صحي متكامل للحالات المرضية المعدية مع فريق تمريض متخصص.
+                        </p>
+                        <div class="facility-stats">
+                            <div class="stat-item">
+                                <div class="stat-value">10</div>
+                                <div class="stat-label">غرف</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">24/7</div>
+                                <div class="stat-label">رعاية</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">5</div>
+                                <div class="stat-label">ممرضين</div>
+                            </div>
+                        </div>
+                        <button class="facility-btn" onclick="location.href='contact.html'">استشر طبيب</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- إحصائيات -->
+            <div class="stats-section">
+                <h2 style="font-size: 36px; margin-bottom: 20px;">مرافقنا بالأرقام</h2>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <i class="fas fa-building"></i>
+                        <div class="stat-number">3</div>
+                        <div class="stat-text">فروع</div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-dog"></i>
+                        <div class="stat-number">500+</div>
+                        <div class="stat-text">كلب يومياً</div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-user-md"></i>
+                        <div class="stat-number">25+</div>
+                        <div class="stat-text">خبير ومتخصص</div>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fas fa-star"></i>
+                        <div class="stat-number">4.9</div>
+                        <div class="stat-text">تقييم العملاء</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- آراء العملاء -->
+            <div class="testimonials-section">
+                <h2 class="section-title">ماذا يقول عملاؤنا عن مرافقنا؟</h2>
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="عميل">
+                            <div>
+                                <div class="testimonial-name">أحمد العمران</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">
+                            "فندق الكلاب رائع جداً. كلبي ماكس كان سعيد ومبسوط. الفريق محترف والمرافق نظيفة جداً. أنصح الجميع بتجربته."
+                        </p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="عميلة">
+                            <div>
+                                <div class="testimonial-name">سارة الدوسري</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">
+                            "منطقة اللعب رائعة! كلبتي لونا استمتعت كثيراً بالسباحة والجري. الفريق منتبه ومرتب. أكيد راح نكرر الزيارة."
+                        </p>
+                    </div>
+
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="عميل">
+                            <div>
+                                <div class="testimonial-name">فيصل القحطاني</div>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">
+                            "مركز التدريب ممتاز. مدربين محترفين وصبر. كلبي روكي تغير 180 درجة خلال شهرين. شكراً لفريق العمل."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- حجز مسبق -->
+            <div class="reservation-section">
+                <h2 class="section-title">احجز مسبقاً</h2>
+                <p style="text-align: center; margin-bottom: 30px;">املأ النموذج التالي لحجز أي من مرافقنا</p>
+                <form class="reservation-form" onsubmit="event.preventDefault

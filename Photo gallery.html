@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOG CARE - معرض الصور</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ستايلات إضافية خاصة بمعرض الصور */
+        .gallery-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/271889/pexels-photo-271889.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .gallery-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 40px 0;
+        }
+
+        .gallery-filter-btn {
+            padding: 12px 28px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--text-color);
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .gallery-filter-btn:hover,
+        .gallery-filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(255,107,74,0.4);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            height: 300px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.2);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: -100%;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: white;
+            padding: 30px 20px;
+            transition: all 0.5s;
+            text-align: center;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            bottom: 0;
+        }
+
+        .gallery-overlay h3 {
+            font-size: 22px;
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .gallery-overlay p {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .gallery-overlay .gallery-tags {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .gallery-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        /* مودال عرض الصور */
+        .gallery-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90vh;
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            max-height: 85vh;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            background: white;
+            color: black;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            transform: rotate(90deg);
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-nav:hover {
+            background: var(--primary-color);
+        }
+
+        .modal-prev {
+            left: -80px;
+        }
+
+        .modal-next {
+            right: -80px;
+        }
+
+        .modal-info {
+            position: absolute;
+            bottom: -60px;
+            left: 0;
+            right: 0;
+            color: white;
+            text-align: center;
+        }
+
+        .modal-info h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        /* فيديو القسم */
+        .video-section {
+            margin: 60px 0;
+        }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .video-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.1);
+        }
+
+        .play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(255,107,74,0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .play-btn:hover {
+            background: var(--primary-color);
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .video-info p {
+            color: var(--text-color);
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .video-stats {
+            display: flex;
+            gap: 20px;
+            color: var(--text-color);
+            font-size: 13px;
+            opacity: 0.8;
+        }
+
+        /* صور مميزة */
+        .featured-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin: 60px 0;
+            color: white;
+        }
+
+        .featured-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .featured-item {
+            text-align: center;
+        }
+
+        .featured-icon {
+            width: 100px;
+            height: 100px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 40px;
+            border: 3px solid white;
+        }
+
+        .featured-item h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .featured-item p {
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .modal-prev {
+                left: 10px;
+            }
+            
+            .modal-next {
+                right: 10px;
+            }
+            
+            .modal-close {
+                top: 10px;
+                right: 10px;
+            }
+            
+            .featured-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DOG CARE</span>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="langToggle">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                    </button>
+                    <div class="color-picker">
+                        <div class="color-option" data-theme="light" onclick="changeTheme('light')"></div>
+                        <div class="color-option" data-theme="dark" onclick="changeTheme('dark')"></div>
+                        <div class="color-option" data-theme="blue" onclick="changeTheme('blue')"></div>
+                        <div class="color-option" data-theme="green" onclick="changeTheme('green')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="about.html" class="nav-link">من نحن</a></li>
+                <li><a href="services.html" class="nav-link">خدماتنا</a></li>
+                <li><a href="breeds.html" class="nav-link">السلالات</a></li>
+                <li><a href="gallery.html" class="nav-link active">معرض الصور</a></li>
+                <li><a href="training.html" class="nav-link">التدريب</a></li>
+                <li><a href="health.html" class="nav-link">الصحة</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                <li><a href="facilities.html" class="nav-link active">المرافق</a></li>
+                 <li><a href="packages.html" class="nav-link active">الحزم</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- عنوان الصفحة -->
+            <div class="gallery-header">
+                <div class="hero-content">
+                    <h1>معرض الصور والفيديوهات</h1>
+                    <p>شاهد أجمل لحظات كلابنا في رعايتنا</p>
+                </div>
+            </div>
+
+            <!-- فلتر الصور -->
+            <div class="gallery-filter">
+                <button class="gallery-filter-btn active" onclick="filterGallery('all')">الكل</button>
+                <button class="gallery-filter-btn" onclick="filterGallery('puppies')">جراء</button>
+                <button class="gallery-filter-btn" onclick="filterGallery('adult')">كلاب بالغة</button>
+                <button class="gallery-filter-btn" onclick="filterGallery('playing')">لعب</button>
+                <button class="gallery-filter-btn" onclick="filterGallery('training')">تدريب</button>
+                <button class="gallery-filter-btn" onclick="filterGallery('grooming')">حلاقة</button>
+            </div>
+
+            <!-- شبكة الصور -->
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- صورة 1 - جرو لطيف -->
+                <div class="gallery-item" data-category="puppies" onclick="openModal(0)">
+                    <img src="https://images.pexels.com/photos/731022/pexels-photo-731022.jpeg?auto=compress&cs=tinysrgb&w=600" alt="جرو لطيف">
+                    <div class="gallery-overlay">
+                        <h3>جرو لطيف</h3>
+                        <p>جرو من نوع جولدن ريتريفر عمره شهرين</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">جرو</span>
+                            <span class="gallery-tag">جولدن</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 2 - كلب يلعب -->
+                <div class="gallery-item" data-category="playing" onclick="openModal(1)">
+                    <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=600" alt="كلب يلعب">
+                    <div class="gallery-overlay">
+                        <h3>مرح في الحديقة</h3>
+                        <p>لابرادور يستمتع باللعب في الحديقة</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">لعب</span>
+                            <span class="gallery-tag">لابرادور</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 3 - كلب في التدريب -->
+                <div class="gallery-item" data-category="training" onclick="openModal(2)">
+                    <img src="https://images.pexels.com/photos/333083/pexels-photo-333083.jpeg?auto=compress&cs=tinysrgb&w=600" alt="كلب في التدريب">
+                    <div class="gallery-overlay">
+                        <h3>جلسة تدريب</h3>
+                        <p>الراعي الألماني أثناء التدريب على الطاعة</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">تدريب</span>
+                            <span class="gallery-tag">راعي ألماني</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 4 - كلب بعد الحلاقة -->
+                <div class="gallery-item" data-category="grooming" onclick="openModal(3)">
+                    <img src="Screenshot 2026-03-03 234024.png" alt="كلب بعد الحلاقة">
+                    <div class="gallery-overlay">
+                        <h3>بعد جلسة التجميل</h3>
+                        <p>كلب مالتيز بعد جلسة حلاقة وتجميل</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">حلاقة</span>
+                            <span class="gallery-tag">مالتيز</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 5 - كلب كبير -->
+                <div class="gallery-item" data-category="adult" onclick="openModal(4)">
+                    <img src="https://images.pexels.com/photos/4587959/pexels-photo-4587959.jpeg?auto=compress&cs=tinysrgb&w=600" alt="هاسكي">
+                    <div class="gallery-overlay">
+                        <h3>هاسكي سيبيري</h3>
+                        <p>هاسكي بالغ بعيونه الزرقاء الجميلة</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">هاسكي</span>
+                            <span class="gallery-tag">بالغ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 6 - كلب مع عائلة -->
+                <div class="gallery-item" data-category="playing" onclick="openModal(5)">
+                    <img src="https://images.pexels.com/photos/2253275/pexels-photo-2253275.jpeg?auto=compress&cs=tinysrgb&w=600" alt="كلب مع عائلة">
+                    <div class="gallery-overlay">
+                        <h3>صديق العائلة</h3>
+                        <p>لابرادور يلعب مع الأطفال</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">عائلة</span>
+                            <span class="gallery-tag">أطفال</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 7 - جرو صغير -->
+                <div class="gallery-item" data-category="puppies" onclick="openModal(6)">
+                    
+                    <div class="gallery-overlay">
+                          <img src="Screenshot 2026-03-03 232942.png" alt="كلب في الثلج">
+                        <h3>جرو شيواوا</h3>
+                        <p>جرو شيواوا صغير عمره شهر</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">جرو</span>
+                            <span class="gallery-tag">شيواوا</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 8 - كلب في الثلج -->
+                <div class="gallery-item" data-category="adult" onclick="openModal(7)">
+                    <img src="Screenshot 2026-03-03 233420.png" alt="كلب في الثلج">
+                    <div class="gallery-overlay">
+                        <h3>مرح في الثلج</h3>
+                        <p>هاسكي يستمتع باللعب في الثلج</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">هاسكي</span>
+                            <span class="gallery-tag">ثلج</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 9 - كلب نائم -->
+                <div class="gallery-item" data-category="puppies" onclick="openModal(8)">
+                    <img src="https://images.pexels.com/photos/1490908/pexels-photo-1490908.jpeg?auto=compress&cs=tinysrgb&w=600" alt="كلب نائم">
+                    <div class="gallery-overlay">
+                        <h3>قيلولة هادئة</h3>
+                        <p>جولدن ريتريفر نائم بعد اللعب</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">نوم</span>
+                            <span class="gallery-tag">جولدن</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 10 - كلب في التدريب -->
+                <div class="gallery-item" data-category="training" onclick="openModal(9)">
+                    <img src="https://images.pexels.com/photos/1633522/pexels-photo-1633522.jpeg?auto=compress&cs=tinysrgb&w=600" alt="كلب في التدريب">
+                    <div class="gallery-overlay">
+                        <h3>تدريب خفة الحركة</h3>
+                        <p>كلب بيتبول يتدرب على القفز</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">تدريب</span>
+                            <span class="gallery-tag">بيتبول</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 11 - كلب في البحر -->
+                <div class="gallery-item" data-category="playing" onclick="openModal(10)">
+                    <img src="Screenshot 2026-03-03 233613.png" alt="كلب في البحر">
+                    <div class="gallery-overlay">
+                        <h3>سباحة في البحر</h3>
+                        <p>لابرادور يستمتع بالسباحة</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">سباحة</span>
+                            <span class="gallery-tag">بحر</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- صورة 12 - كلب في الفندق -->
+                <div class="gallery-item" data-category="adult" onclick="openModal(11)">
+                    <img src="Screenshot 2026-03-03 233837.png" alt="كلب في الفندق">
+                    <div class="gallery-overlay">
+                        <h3>إقامة فاخرة</h3>
+                        <p>كلب دوبرمان في فندق الكلاب</p>
+                        <div class="gallery-tags">
+                            <span class="gallery-tag">فندق</span>
+                            <span class="gallery-tag">دوبرمان</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- قسم الفيديوهات -->
+            <section class="video-section">
+                <h2 class="section-title">فيديوهات مميزة</h2>
+                <div class="video-grid">
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://images.pexels.com/photos/333083/pexels-photo-333083.jpeg?auto=compress&cs=tinysrgb&w=600" alt="فيديو تدريب">
+                            <div class="play-btn" onclick="playVideo('training-video')">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>كيف تدرب كلبك على الأوامر الأساسية</h3>
+                            <p>فيديو تعليمي يشرح خطوات تدريب الكلب على الجلوس والمكان والقدوم</p>
+                            <div class="video-stats">
+                                <span><i class="fas fa-eye"></i> 15.2k مشاهدة</span>
+                                <span><i class="fas fa-heart"></i> 1.2k إعجاب</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=600" alt="فيديو لعب">
+                            <div class="play-btn" onclick="playVideo('playing-video')">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>ألعاب ذهنية للكلاب - حافظ على نشاط كلبك</h3>
+                            <p>أفكار لألعاب تساعد على تنشيط ذهن الكلب وتسلية وقت فراغه</p>
+                            <div class="video-stats">
+                                <span><i class="fas fa-eye"></i> 8.7k مشاهدة</span>
+                                <span><i class="fas fa-heart"></i> 945 إعجاب</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="video-card">
+                        <div class="video-thumbnail">
+                            <img src="https://images.pexels.com/photos/4587959/pexels-photo-4587959.jpeg?auto=compress&cs=tinysrgb&w=600" alt="فيديو رعاية">
+                            <div class="play-btn" onclick="playVideo('care-video')">
+                                <i class="fas fa-play"></i>
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>كيف تعتني بكلبك - دليل العناية اليومية</h3>
+                            <p>نصائح مهمة للعناية اليومية بالكلب من تنظيف وتغذية وتمشية</p>
+                            <div class="video-stats">
+                                <span><i class="fas fa-eye"></i> 21.3k مشاهدة</span>
+                                <span><i class="fas fa-heart"></i> 2.1k إعجاب</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- صور مميزة -->
+            <section class="featured-section">
+                <h2 style="color: white; text-align: center; font-size: 36px; margin-bottom: 20px;">صور مميزة من عيادتنا</h2>
+                <p style="color: white; text-align: center; font-size: 18px; max-width: 700px; margin: 0 auto;">لحظات حقيقية من حياتنا اليومية في رعاية الكلاب</p>
+                <div class="featured-grid">
+                    <div class="featured-item">
+                        <div class="featured-icon">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <h3>+500 صورة</h3>
+                        <p>أكثر من 500 صورة حقيقية لكلابنا في رعايتنا</p>
+                    </div>
+                    <div class="featured-item">
+                        <div class="featured-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <h3>+100 فيديو</h3>
+                        <p>أكثر من 100 فيديو تعليمي وترفيهي</p>
+                    </div>
+                    <div class="featured-item">
+                        <div class="featured-icon">
+                            <i class="fas fa-smile"></i>
+                        </div>
+                        <h3>30 سلالة</h3>
+                        <p>صور لـ 30 سلالة مختلفة من الكلاب</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- دعوة للتواصل -->
+            <div style="text-align: center; margin: 60px 0; padding: 40px; background: var(--card-bg); border-radius: 30px;">
+                <h2 style="color: var(--primary-color); font-size: 32px; margin-bottom: 20px;">هل لديك صور لكلبك؟</h2>
+                <p style="font-size: 18px; margin-bottom: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">شاركنا صور كلبك وكن جزءاً من معرضنا المميز</p>
+                <a href="contact.html" class="btn">شاركنا الآن</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- مودال عرض الصور -->
+    <div class="gallery-modal" id="galleryModal">
+        <div class="modal-content">
+            <div class="modal-close" onclick="closeModal()">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="modal-nav modal-prev" onclick="changeImage(-1)">
+                <i class="fas fa-chevron-right"></i>
+            </div>
+            <div class="modal-nav modal-next" onclick="changeImage(1)">
+                <i class="fas fa-chevron-left"></i>
+            </div>
+            <img src="" alt="صورة مكبرة" id="modalImage">
+            <div class="modal-info" id="modalInfo">
+                <h3 id="modalTitle"></h3>
+                <p id="modalDesc"></p>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن DOG CARE</h3>
+                    <p>نحن نقدم أفضل رعاية للكلاب منذ 2008. فريقنا من المحترفين يضمن سعادة وصحة كلبك.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="breeds.html">السلالات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +966 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@dogcare.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2024 DOG CARE</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // بيانات الصور للمودال
+        const galleryImages = [
+            { src: 'https://images.pexels.com/photos/731022/pexels-photo-731022.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'جرو لطيف', desc: 'جرو من نوع جولدن ريتريفر عمره شهرين' },
+            { src: 'https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'مرح في الحديقة', desc: 'لابرادور يستمتع باللعب في الحديقة' },
+            { src: 'https://images.pexels.com/photos/333083/pexels-photo-333083.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'جلسة تدريب', desc: 'الراعي الألماني أثناء التدريب على الطاعة' },
+            { src: 'https://images.pexels.com/photos/4355346/pexels-photo-4355346.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'بعد جلسة التجميل', desc: 'كلب مالتيز بعد جلسة حلاقة وتجميل' },
+            { src: 'https://images.pexels.com/photos/4587959/pexels-photo-4587959.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'هاسكي سيبيري', desc: 'هاسكي بالغ بعيونه الزرقاء الجميلة' },
+            { src: 'https://images.pexels.com/photos/2253275/pexels-photo-2253275.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'صديق العائلة', desc: 'لابرادور يلعب مع الأطفال' },
+            { src: 'https://images.pexels.com/photos/57627/chihuahua-dog-puppy-mexican-57627.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'جرو شيواوا', desc: 'جرو شيواوا صغير عمره شهر' },
+            { src: 'https://images.pexels.com/photos/1840892/pexels-photo-1840892.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'مرح في الثلج', desc: 'هاسكي يستمتع باللعب في الثلج' },
+            { src: 'https://images.pexels.com/photos/1490908/pexels-photo-1490908.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'قيلولة هادئة', desc: 'جولدن ريتريفر نائم بعد اللعب' },
+            { src: 'https://images.pexels.com/photos/1633522/pexels-photo-1633522.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'تدريب خفة الحركة', desc: 'كلب بيتبول يتدرب على القفز' },
+            { src: 'https://images.pexels.com/photos/97082/pexels-photo-97082.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'سباحة في البحر', desc: 'لابرادور يستمتع بالسباحة' },
+            { src: 'https://images.pexels.com/photos/1333076/pexels-photo-1333076.jpeg?auto=compress&cs=tinysrgb&w=1200', title: 'إقامة فاخرة', desc: 'كلب دوبرمان في فندق الكلاب' }
+        ];
+
+        let currentImageIndex = 0;
+
+        function openModal(index) {
+currentImageIndex = index;
+            const modal = document.getElementById('galleryModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDesc = document
+        }
+            

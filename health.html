@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOG CARE - الصحة والتغذية</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ستايلات إضافية خاصة بصفحة الصحة */
+        .health-header {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.pexels.com/photos/406014/pexels-photo-406014.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* بطاقات الرعاية الصحية */
+        .health-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .health-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .health-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: var(--primary-color);
+        }
+
+        .health-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .health-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,107,74,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 35px;
+            color: var(--primary-color);
+        }
+
+        .health-card h3 {
+            color: var(--primary-color);
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .health-card p {
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .health-link {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .health-link:hover {
+            gap: 10px;
+        }
+
+        /* جدول التطعيمات */
+        .vaccination-section {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+
+        .vaccine-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+        }
+
+        .vaccine-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 15px;
+            font-size: 16px;
+        }
+
+        .vaccine-table td {
+            padding: 15px;
+            border-bottom: 1px solid rgba(128,128,128,0.2);
+        }
+
+        .vaccine-table tr:hover {
+            background: rgba(255,107,74,0.05);
+        }
+
+        .vaccine-badge {
+            background: #4caf50;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .reminder-box {
+            background: rgba(255,107,74,0.1);
+            border-radius: 20px;
+            padding: 20px;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .reminder-box i {
+            font-size: 40px;
+            color: var(--primary-color);
+        }
+
+        .reminder-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-right: auto;
+        }
+
+        /* التغذية السليمة */
+        .nutrition-section {
+            margin: 60px 0;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .nutrition-card {
+            background: var(--card-bg);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .nutrition-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .nutrition-content {
+            padding: 25px;
+        }
+
+        .nutrition-title {
+            color: var(--primary-color);
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .nutrition-list {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .nutrition-list li {
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nutrition-list i {
+            color: #4caf50;
+        }
+
+        /* الأمراض الشائعة */
+        .diseases-section {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin: 60px 0;
+        }
+
+        [data-theme="dark"] .diseases-section {
+            background: linear-gradient(135deg, #2d2d2d, #404040);
+        }
+
+        .diseases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .disease-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .disease-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .disease-header i {
+            font-size: 30px;
+            color: #f44336;
+        }
+
+        .disease-header h3 {
+            color: var(--primary-color);
+        }
+
+        .disease-symptoms {
+            margin: 15px 0;
+            padding-right: 20px;
+        }
+
+        .disease-symptoms li {
+            margin-bottom: 5px;
+        }
+
+        .disease-warning {
+            background: rgba(244,67,54,0.1);
+            color: #f44336;
+            padding: 10px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+
+        /* حاسبة الوزن */
+        .weight-calculator {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 40px;
+            margin: 60px 0;
+        }
+
+        .calculator-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid transparent;
+            border-radius: 15px;
+            background: var(--bg-color);
+            color: var(--text-color);
+            font-size: 16px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .result-box {
+            text-align: center;
+            padding: 30px;
+            background: rgba(255,107,74,0.1);
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        .result-value {
+            font-size: 48px;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .result-status {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .ideal-weight {
+            color: #4caf50;
+        }
+
+        .underweight {
+            color: #ff9800;
+        }
+
+        .overweight {
+            color: #f44336;
+        }
+
+        /* الإسعافات الأولية */
+        .firstaid-section {
+            margin: 60px 0;
+        }
+
+        .firstaid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .firstaid-item {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .firstaid-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 30px;
+            color: white;
+        }
+
+        .firstaid-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .firstaid-steps {
+            text-align: right;
+            margin: 15px 0;
+            padding-right: 20px;
+        }
+
+        .firstaid-steps li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .emergency-note {
+            background: #f44336;
+            color: white;
+            padding: 15px;
+            border-radius: 15px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .vaccine-table {
+                font-size: 14px;
+            }
+            
+            .vaccine-table th,
+            .vaccine-table td {
+                padding: 10px 5px;
+            }
+            
+            .reminder-box {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .reminder-btn {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DOG CARE</span>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="langToggle">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                    </button>
+                    <div class="color-picker">
+                        <div class="color-option" data-theme="light" onclick="changeTheme('light')"></div>
+                        <div class="color-option" data-theme="dark" onclick="changeTheme('dark')"></div>
+                        <div class="color-option" data-theme="blue" onclick="changeTheme('blue')"></div>
+                        <div class="color-option" data-theme="green" onclick="changeTheme('green')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="about.html" class="nav-link">من نحن</a></li>
+                <li><a href="services.html" class="nav-link">خدماتنا</a></li>
+                <li><a href="breeds.html" class="nav-link">السلالات</a></li>
+                <li><a href="gallery.html" class="nav-link">معرض الصور</a></li>
+                <li><a href="training.html" class="nav-link">التدريب</a></li>
+                <li><a href="health.html" class="nav-link active">الصحة</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+                <li><a href="facilities.html" class="nav-link active">المرافق</a></li>
+                 <li><a href="packages.html" class="nav-link active">الحزم</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- عنوان الصفحة -->
+            <div class="health-header">
+                <div class="hero-content">
+                    <h1>الصحة والتغذية</h1>
+                    <p>دليل شامل للعناية بصحة كلبك وتغذيته السليمة</p>
+                </div>
+            </div>
+
+            <!-- الرعاية الصحية -->
+            <h2 class="section-title">الرعاية الصحية</h2>
+            <div class="health-cards">
+                <div class="health-card">
+                    <div class="health-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>الفحص الدوري</h3>
+                    <p>فحص شامل كل 6 أشهر للاطمئنان على صحة كلبك والكشف المبكر عن أي مشاكل.</p>
+                    <a href="contact.html" class="health-link">احجز موعد <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="health-card">
+                    <div class="health-icon">
+                        <i class="fas fa-syringe"></i>
+                    </div>
+                    <h3>التطعيمات</h3>
+                    <p>برنامج تطعيمات متكامل لحماية كلبك من الأمراض المعدية والخطيرة.</p>
+                    <a href="#vaccination" class="health-link">عرض الجدول <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="health-card">
+                    <div class="health-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <h3>صحة الفم والأسنان</h3>
+                    <p>تنظيف دوري وفحص للأسنان للوقاية من التسوس وأمراض اللثة.</p>
+                    <a href="contact.html" class="health-link">استشر طبيب <i class="fas fa-arrow-left"></i></a>
+                </div>
+                <div class="health-card">
+                    <div class="health-icon">
+                        <i class="fas fa-pump-medical"></i>
+                    </div>
+                    <h3>الوقاية من الطفيليات</h3>
+                    <p>برنامج وقائي ضد البراغيث والقراد والديدان على مدار العام.</p>
+                    <a href="contact.html" class="health-link">عرض البرنامج <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+
+            <!-- جدول التطعيمات -->
+            <section id="vaccination" class="vaccination-section">
+                <h2 class="section-title">جدول التطعيمات الأساسي</h2>
+                <table class="vaccine-table">
+                    <thead>
+                        <tr>
+                            <th>عمر الكلب</th>
+                            <th>التطعيم</th>
+                            <th>الوقاية من</th>
+                            <th>الحالة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>6-8 أسابيع</td>
+                            <td>تطعيم الجراء الأول</td>
+                            <td>السعار، النباح، البارفو</td>
+                            <td><span class="vaccine-badge">أساسي</span></td>
+                        </tr>
+                        <tr>
+                            <td>10-12 أسبوع</td>
+                            <td>تطعيم الجراء الثاني</td>
+                            <td>تعزيز المناعة</td>
+                            <td><span class="vaccine-badge">أساسي</span></td>
+                        </tr>
+                        <tr>
+                            <td>14-16 أسبوع</td>
+                            <td>تطعيم الجراء الثالث</td>
+                            <td>تعزيز المناعة + السعار</td>
+                            <td><span class="vaccine-badge">أساسي</span></td>
+                        </tr>
+                        <tr>
+                            <td>1 سنة</td>
+                            <td>تطعيم السنة الأولى</td>
+                            <td>جرعة منشطة لكل التطعيمات</td>
+                            <td><span class="vaccine-badge">منشط</span></td>
+                        </tr>
+                        <tr>
+                            <td>سنوياً</td>
+                            <td>التطعيم السنوي</td>
+                            <td>تطعيم السعار + منشطات</td>
+                            <td><span class="vaccine-badge">منشط</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="reminder-box">
+                    <i class="fas fa-bell"></i>
+                    <div>
+                        <h3 style="color: var(--primary-color);">تذكير بالتطعيمات</h3>
+                        <p>سجل بريدك الإلكتروني لتصلك تذكيرات بمواعيد تطعيم كلبك</p>
+                    </div>
+                    <input type="email" placeholder="بريدك الإلكتروني" style="padding: 12px; border-radius: 25px; border: 1px solid #ddd; flex: 1; min-width: 200px;">
+                    <button class="reminder-btn" onclick="alert('تم التسجيل بنجاح! سنذكرك بمواعيد التطعيمات.')">اشترك الآن</button>
+                </div>
+            </section>
+
+            <!-- التغذية السليمة -->
+            <section class="nutrition-section">
+                <h2 class="section-title">التغذية السليمة حسب العمر</h2>
+                <div class="nutrition-grid">
+                    <div class="nutrition-card">
+                        <img src="https://images.pexels.com/photos/731022/pexels-photo-731022.jpeg?auto=compress&cs=tinysrgb&w=600" alt="جرو" class="nutrition-img">
+                        <div class="nutrition-content">
+                            <h3 class="nutrition-title">الجراء (أقل من سنة)</h3>
+                            <ul class="nutrition-list">
+                                <li><i class="fas fa-check"></i> 3-4 وجبات يومياً</li>
+                                <li><i class="fas fa-check"></i> طعام غني بالبروتين</li>
+                                <li><i class="fas fa-check"></i> مكملات الكالسيوم</li>
+                                <li><i class="fas fa-check"></i> دهون صحية لنمو المخ</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="nutrition-card">
+                        <img src="https://images.pexels.com/photos/1108099/pexels-photo-1108099.jpeg?auto=compress&cs=tinysrgb&w=600" alt="كلب بالغ" class="nutrition-img">
+                        <div class="nutrition-content">
+                            <h3 class="nutrition-title">الكلاب البالغة (1-7 سنوات)</h3>
+                            <ul class="nutrition-list">
+                                <li><i class="fas fa-check"></i> 2 وجبتين يومياً</li>
+                                <li><i class="fas fa-check"></i> بروتين متوازن</li>
+                                <li><i class="fas fa-check"></i> ألياف لصحة الجهاز الهضمي</li>
+                                <li><i class="fas fa-check"></i> أوميغا 3 للفرو والجلد</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="nutrition-card">
+                        <img src="https://images.pexels.com/photos/1490908/pexels-photo-1490908.jpeg?auto=compress&cs=tinysrgb&w=600" alt="كلب كبير" class="nutrition-img">
+                        <div class="nutrition-content">
+                            <h3 class="nutrition-title">الكلاب الكبيرة (7+ سنوات)</h3>
+                            <ul class="nutrition-list">
+                                <li><i class="fas fa-check"></i> 1-2 وجبة خفيفة</li>
+                                <li><i class="fas fa-check"></i> غذاء منخفض السعرات</li>
+                                <li><i class="fas fa-check"></i> مكملات للمفاصل</li>
+                                <li><i class="fas fa-check"></i> سهلة الهضم</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- حاسبة الوزن المثالي -->
+            <section class="weight-calculator">
+                <h2 class="section-title">حاسبة الوزن المثالي</h2>
+                <div class="calculator-form">
+                    <div class="form-group">
+                        <label>السلالة</label>
+                        <select id="breedSelect">
+                            <option value="">اختر السلالة</option>
+                            <option value="german">الراعي الألماني</option>
+                            <option value="labrador">لابرادور</option>
+                            <option value="husky">هاسكي</option>
+                            <option value="golden">جولدن ريتريفر</option>
+                            <option value="chihuahua">شيواوا</option>
+                            <option value="poodle">بودل</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>العمر (بالشهور)</label>
+                        <input type="number" id="ageInput" min="1" max="240">
+                    </div>
+                    <div class="form-group">
+                        <label>الوزن الحالي (كجم)</label>
+                        <input type="number" id="weightInput" min="0.5" step="0.1">
+                    </div>
+                    <div class="form-group">
+                        <label>مستوى النشاط</label>
+                        <select id="activitySelect">
+                            <option value="low">قليل (أقل من 30 دقيقة)</option>
+                            <option value="medium">متوسط (30-60 دقيقة)</option>
+                            <option value="high">كثير (أكثر من 60 دقيقة)</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn" onclick="calculateWeight()" style="width: 100%;">احسب الوزن المثالي</button>
+                
+                <div id="weightResult" class="result-box" style="display: none;">
+                    <div class="result-value" id="idealWeight">0</div>
+                    <div class="result-status" id="weightStatus">الوزن المثالي</div>
+                    <p id="weightAdvice"></p>
+                </div>
+            </section>
+
+            <!-- الأمراض الشائعة -->
+            <section class="diseases-section">
+                <h2 class="section-title">الأمراض الشائعة</h2>
+                <div class="diseases-grid">
+                    <div class="disease-card">
+                        <div class="disease-header">
+                            <i class="fas fa-virus"></i>
+                            <h3>البارفو</h3>
+                        </div>
+                        <p>فيروس خطير يصيب الجهاز الهضمي خاصة للجراء</p>
+                        <ul class="disease-symptoms">
+                            <li>قيء شديد</li>
+                            <li>إسهال دموي</li>
+                            <li>خمول وفقدان الشهية</li>
+                        </ul>
+                        <div class="disease-warning">
+                            <i class="fas fa-exclamation-triangle"></i> طارئ - يحتاج تدخل فوري
+                        </div>
+                    </div>
+                    <div class="disease-card">
+                        <div class="disease-header">
+                            <i class="fas fa-lungs"></i>
+                            <h3>سعال الكلاب</h3>
+                        </div>
+                        <p>التهاب الجهاز التنفسي العلوي شديد العدوى</p>
+                        <ul class="disease-symptoms">
+                            <li>سعال جاف يشبه صوت الإوزة</li>
+                            <li>عطس</li>
+                            <li>إفرازات أنفية</li>
+                        </ul>
+                        <div class="disease-warning">
+                            يحتاج مضادات حيوية وراحة
+                        </div>
+                    </div>
+                    <div class="disease-card">
+                        <div class="disease-header">
+                            <i class="fas fa-bone"></i>
+                            <h3>خلل مفصل الورك</h3>
+                        </div>
+                        <p>مرض وراثي شائع في السلالات الكبيرة</p>
+                        <ul class="disease-symptoms">
+                            <li>عرج في الأرجل الخلفية</li>
+                            <li>صعوبة في الوقوف</li>
+                            <li>تردد في صعود الدرج</li>
+                        </ul>
+                        <div class="disease-warning">
+                            يحتاج متابعة وعلاج طويل المدى
+                        </div>
+                    </div>
+                    <div class="disease-card">
+                        <div class="disease-header">
+                            <i class="fas fa-heart"></i>
+                            <h3>أمراض القلب</h3>
+                        </div>
+                        <p>شائعة في الكلاب الكبيرة في السن</p>
+                        <ul class="disease-symptoms">
+                            <li>سعال مستمر</li>
+                            <li>صعوبة في التنفس</li>
+                            <li>تعب سريع</li>
+                        </ul>
+                        <div class="disease-warning">
+                            يحتاج فحص دوري وأدوية
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- الإسعافات الأولية -->
+            <section class="firstaid-section">
+                <h2 class="section-title">الإسعافات الأولية</h2>
+                <div class="firstaid-grid">
+                    <div class="firstaid-item">
+                        <div class="firstaid-icon">
+                            <i class="fas fa-heartbeat"></i>
+                        </div>
+                        <h3>الإنعاش القلبي</h3>
+                        <ul class="firstaid-steps">
+                            <li>1. تأكد من سلامة المكان</li>
+                            <li>2. افتح مجرى التنفس</li>
+                            <li>3. ابدأ بالضغط على الصدر</li>
+                            <li>4. تنفس صناعي كل 30 ضغطة</li>
+                        </ul>
+                    </div>
+                    <div class="firstaid-item">
+                        <div class="firstaid-icon">
+                            <i class="fas fa-broom"></i>
+                        </div>
+                        <h3>الاختناق</h3>
+                        <ul class="firstaid-steps">
+                            <li>1. افتح فم الكلب بحذر</li>
+                            <li>2. حاول إزالة الجسم</li>
+                            <li>3. اضغط على البطن للخارج</li>
+                            <li>4. توجه للطبيب فوراً</li>
+                        </ul>
+                    </div>
+                    <div class="firstaid-item">
+                        <div class="firstaid-icon">
+                            <i class="fas fa-cut"></i>
+                        </div>
+                        <h3>الجروح والنزيف</h3>
+                        <ul class="firstaid-steps">
+                            <li>1. ضع ضغطاً على الجرح</li>
+                            <li>2. نظف الجرح بمحلول ملحي</li>
+                            <li>3. ضع مطهراً بيطرياً</li>
+                            <li>4. لف الجرح بضمادة</li>
+                        </ul>
+                    </div>
+                    <div class="firstaid-item">
+                        <div class="firstaid-icon">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <h3>ضربة الشمس</h3>
+                        <ul class="firstaid-steps">
+                            <li>1. انقل الكلب لمكان بارد</li>
+                            <li>2. بلل الجسم بماء فاتر</li>
+                            <li>3. قدم ماء للشرب</li>
+                            <li>4. استخدم مروحة لتبريده</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="emergency-note" style="text-align: center; margin-top: 30px;">
+                    <i class="fas fa-phone-alt"></i>
+                    للطوارئ: اتصل بطبيبك البيطري فوراً أو الرقم الموحد 937
+                </div>
+            </section>
+
+            <!-- نصائح شهرية -->
+            <section style="background: var(--card-bg); border-radius: 30px; padding: 40px; margin: 60px 0;">
+                <h2 class="section-title">نصائح شهرية</h2>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                    <div style="display: flex; gap: 15px; align-items: start;">
+                        <i class="fas fa-check-circle" style="color: #4caf50; font-size: 24px;"></i>
+                        <div>
+                            <h4 style="color: var(--primary-color);">الفحص الشهري</h4>
+                            <p>افحص أذن كلبك وعينيه وأسنانه شهرياً</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; align-items: start;">
+                        <i class="fas fa-check-circle" style="color: #4caf50; font-size: 24px;"></i>
+                        <div>
+                            <h4 style="color: var(--primary-color);">مكافحة البراغيث</h4>
+                            <p>استخدم علاج البراغيث بانتظام</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; align-items: start;">
+                        <i class="fas fa-check-circle" style="color: #4caf50; font-size: 24px;"></i>
+                        <div>
+                            <h4 style="color: var(--primary-color);">قص الأظافر</h4>
+                            <p>قص أظافر كلبك شهرياً</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; align-items: start;">
+                        <i class="fas fa-check-circle" style="color: #4caf50; font-size: 24px;"></i>
+                        <div>
+                            <h4 style="color: var(--primary-color);">وزن الكلب</h4>
+                            <p>راقب وزن كلبك وسجل التغيرات</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن DOG CARE</h3>
+                    <p>نحن نقدم أفضل رعاية للكلاب منذ 2008. فريقنا من المحترفين يضمن سعادة وصحة كلبك.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="breeds.html">السلالات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +966 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@dogcare.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2024 DOG CARE</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // حاسبة الوزن المثالي
+        function calculateWeight() {
+            const breed = document.getElementById('breedSelect').value;
+            const age = parseInt(document.getElementById('ageInput').value);
+            const currentWeight = parseFloat(document.getElementById('weightInput').value);
+            const activity = document.getElementById('activitySelect').value;
+            
+            if(!breed || !age || !currentWeight) {
+                alert('الرجاء إدخال جميع البيانات');
+                return;
+            }
+            
+            // أوزان مثالية تقريبية للسلالات
+            const idealWeights = {
+                'german': { min: 30, max: 40 },
+                'labrador': { min: 25, max: 36 },
+                'husky': { min: 16, max: 27 },
+                'golden': { min: 25, max: 34 },
+                'chihuahua': { min: 1, max: 3 },
+                'poodle': { min: 20, max: 32 }
+            };
+            
+            const ideal = idealWeights[breed];
+            const avgIdeal = (ideal.min + ideal.max) / 2;
+            
+            document.getElementById('idealWeight').textContent = avgIdeal.toFixed(1) + ' كجم';
+            
+            const resultDiv = document.getElementById('weightResult');
+            const statusEl = document.getElementById('weightStatus');
+            const adviceEl = document.getElementById('weightAdvice');
+            
+            resultDiv.style.display = 'block';
+            
+            if(currentWeight < ideal.min) {
+                statusEl.innerHTML = '⚠️ تحت الوزن المثالي';
+                statusEl.className = 'result-status underweight';
+                adviceEl.textContent = 'كلبك يحتاج لزيادة الوزن. استشر الطبيب لوضع خطة غذائية مناسبة.';
+            } else if(currentWeight > ideal.max) {
+                 statusEl.innerHTML = '⚠️ فوق الوزن المثالي';
+            }
+            <html/>

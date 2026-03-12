@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOG CARE - الحزم والباقات</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* ستايلات إضافية لصفحة الحزم */
+        .packages-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.pexels.com/photos/271889/pexels-photo-271889.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            height: 300px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .packages-header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        .packages-header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+
+        /* Grid الباقات */
+        .packages-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .package-card {
+            background: var(--card-bg);
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            transition: all 0.3s;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .package-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(255,107,74,0.3);
+            border-color: var(--primary-color);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 25px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: bold;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(255,107,74,0.4);
+        }
+
+        .package-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .package-name {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .package-price {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .package-price small {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .package-period {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .package-body {
+            padding: 30px;
+        }
+
+        .package-features {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .package-features li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .package-features i {
+            color: var(--primary-color);
+            font-size: 18px;
+        }
+
+        .package-features i.fa-times {
+            color: #f44336;
+        }
+
+        .package-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .package-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* باقة مميزة */
+        .package-card.featured {
+            transform: scale(1.05);
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 20px 40px rgba(255,107,74,0.3);
+            z-index: 2;
+        }
+
+        .package-card.featured:hover {
+            transform: scale(1.08);
+        }
+
+        .package-card.featured .package-header {
+            background: linear-gradient(135deg, #ff8a6c, #6ba9ff);
+        }
+
+        /* باقات مخصصة */
+        .custom-packages {
+            background: var(--card-bg);
+            border-radius: 30px;
+            padding: 50px;
+            margin: 60px 0;
+            text-align: center;
+        }
+
+        .custom-packages h2 {
+            color: var(--primary-color);
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .custom-packages p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+        }
+
+        .custom-features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .custom-feature {
+            text-align: center;
+        }
+
+        .custom-feature i {
+            font-size: 40px;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .custom-feature h3 {
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+
+        /* جدول المقارنة */
+        .compare-section {
+            margin: 60px 0;
+            overflow-x: auto;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .compare-table th {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            font-size: 18px;
+        }
+
+        .compare-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(128,128,128,0.2);
+            text-align: center;
+        }
+
+        .compare-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .compare-table tr:hover {
+            background: rgba(255,107,74,0.05);
+        }
+
+        .compare-table i.fa-check {
+            color: #4caf50;
+            font-size: 20px;
+        }
+
+        .compare-table i.fa-times {
+            color: #f44336;
+            font-size: 20px;
+        }
+
+        /* عروض خاصة */
+        .offers-section {
+            background: linear-gradient(135deg, #f5f5f5, #e0e0e0);
+            padding: 60px 40px;
+            border-radius: 30px;
+            margin: 60px 0;
+        }
+
+        [data-theme="dark"] .offers-section {
+            background: linear-gradient(135deg, #2d2d2d, #404040);
+        }
+
+        .offers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .offer-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .offer-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            color: white;
+        }
+
+        .offer-content {
+            flex: 1;
+        }
+
+        .offer-title {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .offer-discount {
+            font-size: 28px;
+            font-weight: bold;
+            color: #4caf50;
+            margin: 5px 0;
+        }
+
+        .offer-valid {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 768px) {
+            .packages-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .package-card.featured {
+                transform: scale(1);
+            }
+            
+            .custom-features {
+                grid-template-columns: 1fr;
+            }
+            
+            .offers-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .offer-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-paw"></i>
+                    <span>DOG CARE</span>
+                </div>
+                <div class="controls">
+                    <button class="control-btn" id="langToggle">
+                        <i class="fas fa-globe"></i>
+                        <span>English</span>
+                    </button>
+                    <div class="color-picker">
+                        <div class="color-option" data-theme="light" onclick="changeTheme('light')"></div>
+                        <div class="color-option" data-theme="dark" onclick="changeTheme('dark')"></div>
+                        <div class="color-option" data-theme="blue" onclick="changeTheme('blue')"></div>
+                        <div class="color-option" data-theme="green" onclick="changeTheme('green')"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link">الرئيسية</a></li>
+                <li><a href="about.html" class="nav-link">من نحن</a></li>
+                <li><a href="services.html" class="nav-link">خدماتنا</a></li>
+                <li><a href="breeds.html" class="nav-link">السلالات</a></li>
+                <li><a href="gallery.html" class="nav-link">معرض الصور</a></li>
+                <li><a href="training.html" class="nav-link">التدريب</a></li>
+                <li><a href="health.html" class="nav-link">الصحة</a></li>
+                <li><a href="facilities.html" class="nav-link">المرافق</a></li>
+                <li><a href="packages.html" class="nav-link active">الحزم</a></li>
+                <li><a href="contact.html" class="nav-link">اتصل بنا</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <div class="container">
+            <!-- رأس الصفحة -->
+            <div class="packages-header">
+                <div>
+                    <h1>الباقات والعروض</h1>
+                    <p>اختر الباقة المناسبة لك ولصديقك الوفي</p>
+                </div>
+            </div>
+
+            <!-- باقات متنوعة -->
+            <div class="packages-grid">
+                <!-- الباقة الأساسية -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-name">الباقة الأساسية</div>
+                        <div class="package-price">299 <small>ريال/شهرياً</small></div>
+                        <div class="package-period">تجديد تلقائي شهري</div>
+                    </div>
+                    <div class="package-body">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> فحص بيطري شهري</li>
+                            <li><i class="fas fa-check"></i> تطعيم أساسي واحد</li>
+                            <li><i class="fas fa-check"></i> جلسة تدريب واحدة</li>
+                            <li><i class="fas fa-check"></i> خصم 10% على الخدمات</li>
+                            <li><i class="fas fa-times"></i> الإقامة في الفندق</li>
+                            <li><i class="fas fa-times"></i> خدمة التمشية اليومية</li>
+                        </ul>
+                        <button class="package-btn" onclick="location.href='contact.html'">اشترك الآن</button>
+                    </div>
+                </div>
+
+                <!-- الباقة المتقدمة (مميزة) -->
+                <div class="package-card featured">
+                    <div class="package-badge">الأكثر طلباً</div>
+                    <div class="package-header">
+                        <div class="package-name">الباقة المتقدمة</div>
+                        <div class="package-price">499 <small>ريال/شهرياً</small></div>
+                        <div class="package-period">تجديد تلقائي شهري</div>
+                    </div>
+                    <div class="package-body">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> فحص بيطري شهري شامل</li>
+                            <li><i class="fas fa-check"></i> جميع التطعيمات الأساسية</li>
+                            <li><i class="fas fa-check"></i> 3 جلسات تدريب</li>
+                            <li><i class="fas fa-check"></i> خصم 20% على الخدمات</li>
+                            <li><i class="fas fa-check"></i> يوم إقامة مجاني في الفندق</li>
+                            <li><i class="fas fa-check"></i> تمشية يومية</li>
+                        </ul>
+                        <button class="package-btn" onclick="location.href='contact.html'">اشترك الآن</button>
+                    </div>
+                </div>
+
+                <!-- الباقة الشاملة -->
+                <div class="package-card">
+                    <div class="package-header">
+                        <div class="package-name">الباقة الشاملة</div>
+                        <div class="package-price">799 <small>ريال/شهرياً</small></div>
+                        <div class="package-period">تجديد تلقائي شهري</div>
+                    </div>
+                    <div class="package-body">
+                        <ul class="package-features">
+                            <li><i class="fas fa-check"></i> فحص بيطري أسبوعي</li>
+                            <li><i class="fas fa-check"></i> جميع التطعيمات + منشطات</li>
+                            <li><i class="fas fa-check"></i> 6 جلسات تدريب</li>
+                            <li><i class="fas fa-check"></i> خصم 30% على الخدمات</li>
+                            <li><i class="fas fa-check"></i> 3 أيام إقامة في الفندق</li>
+                            <li><i class="fas fa-check"></i> تمشية يومية + عناية خاصة</li>
+                        </ul>
+                        <button class="package-btn" onclick="location.href='contact.html'">اشترك الآن</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- باقات مخصصة -->
+            <div class="custom-packages">
+                <h2>باقات مخصصة حسب احتياجك</h2>
+                <p>نقدم لك إمكانية تصميم باقة خاصة تناسب احتياجات كلبك وميزانيتك. اختر الخدمات التي تريدها واحصل على خصم إضافي!</p>
+                
+                <div class="custom-features">
+                    <div class="custom-feature">
+                        <i class="fas fa-stethoscope"></i>
+                        <h3>رعاية صحية</h3>
+                        <p>اختر عدد الفحوصات والتطعيمات</p>
+                    </div>
+                    <div class="custom-feature">
+                        <i class="fas fa-dog"></i>
+                        <h3>جلسات تدريب</h3>
+                        <p>حدد عدد جلسات التدريب الشهرية</p>
+                    </div>
+                    <div class="custom-feature">
+                        <i class="fas fa-cut"></i>
+                        <h3>عناية وتجميل</h3>
+                        <p>أضف خدمات الحلاقة والتجميل</p>
+                    </div>
+                </div>
+
+                <button class="btn" onclick="location.href='contact.html'" style="margin-top: 20px;">صمم باقتك الآن</button>
+            </div>
+
+            <!-- عروض خاصة -->
+            <div class="offers-section">
+                <h2 class="section-title">عروض خاصة</h2>
+                <div class="offers-grid">
+                    <div class="offer-card">
+                        <div class="offer-icon">
+                            <i class="fas fa-gift"></i>
+                        </div>
+                        <div class="offer-content">
+                            <div class="offer-title">عرض العائلة</div>
+                            <div class="offer-discount">خصم 25%</div>
+                            <p>على الباقة الثانية عند اشتراك كلبين</div>
+                            <div class="offer-valid">ساري حتى 30/6/2024</div>
+                        </div>
+                    </div>
+
+                    <div class="offer-card">
+                        <div class="offer-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div class="offer-content">
+                            <div class="offer-title">عرض السنة</div>
+                            <div class="offer-discount">شهران مجاناً</div>
+                            <p>عند الاشتراك السنوي في أي باقة</p>
+                            <div class="offer-valid">عرض محدود</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- جدول المقارنة -->
+            <div class="compare-section">
+                <h2 class="section-title">مقارنة الباقات</h2>
+                <table class="compare-table">
+                    <thead>
+                        <tr>
+                            <th>الخدمة</th>
+                            <th>الأساسية</th>
+                            <th>المتقدمة</th>
+                            <th>الشاملة</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>فحص بيطري</td>
+                            <td>شهري</td>
+                            <td>شهري شامل</td>
+                            <td>أسبوعي</td>
+                        </tr>
+                        <tr>
+                            <td>تطعيمات</td>
+                            <td>تطعيم واحد</td>
+                            <td>جميع الأساسية</td>
+                            <td>جميع الأساسية + منشطات</td>
+                        </tr>
+                        <tr>
+                            <td>جلسات تدريب</td>
+                            <td>1 جلسة</td>
+                            <td>3 جلسات</td>
+                            <td>6 جلسات</td>
+                        </tr>
+                        <tr>
+                            <td>خصم على الخدمات</td>
+                            <td>10%</td>
+                            <td>20%</td>
+                            <td>30%</td>
+                        </tr>
+                        <tr>
+                            <td>إقامة في الفندق</td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td>يوم واحد</td>
+                            <td>3 أيام</td>
+                        </tr>
+                        <tr>
+                            <td>تمشية يومية</td>
+                            <td><i class="fas fa-times"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                            <td><i class="fas fa-check"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- أسئلة شائعة عن الباقات -->
+            <div style="background: var(--card-bg); border-radius: 30px; padding: 40px; margin: 60px 0;">
+                <h2 class="section-title">أسئلة شائعة</h2>
+                <div style="display: grid; gap: 20px;">
+                    <div style="border-bottom: 1px solid rgba(128,128,128,0.2); padding: 15px 0;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;">هل يمكن تغيير الباقة أو الترقية؟</h3>
+                        <p>نعم، يمكنك ترقية باقتك في أي وقت وسيتم تطبيق الفرق بشكل فوري.</p>
+                    </div>
+                    <div style="border-bottom: 1px solid rgba(128,128,128,0.2); padding: 15px 0;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;">هل هناك رسوم إلغاء؟</h3>
+                        <p>يمكنك إلغاء الاشتراك في أي وقت بدون رسوم إلغاء.</p>
+                    </div>
+                    <div style="border-bottom: 1px solid rgba(128,128,128,0.2); padding: 15px 0;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;">هل الباقات تشمل جميع الفروع؟</h3>
+                        <p>نعم، جميع الباقات سارية في جميع فروع DOG CARE في المملكة.</p>
+                    </div>
+                    <div style="padding: 15px 0;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 10px;">هل يمكن الاشتراك لأكثر من كلب؟</h3>
+                        <p>نعم، نوفر خصومات خاصة عند الاشتراك لأكثر من كلب. تواصل معنا لمعرفة التفاصيل.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- دعوة للتواصل -->
+            <div style="text-align: center; margin: 60px 0;">
+                <h2 style="color: var(--primary-color); font-size: 32px; margin-bottom: 20px;">لديك استفسار عن الباقات؟</h2>
+                <p style="font-size: 18px; margin-bottom: 30px;">فريقنا جاهز للإجابة على جميع أسئلتك ومساعدتك في اختيار الباقة المناسبة</p>
+                <a href="contact.html" class="btn">تواصل معنا الآن</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>عن DOG CARE</h3>
+                    <p>نحن نقدم أفضل رعاية للكلاب منذ 2008. فريقنا من المحترفين يضمن سعادة وصحة كلبك.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="about.html">من نحن</a></li>
+                        <li><a href="services.html">خدماتنا</a></li>
+                        <li><a href="breeds.html">السلالات</a></li>
+                        <li><a href="packages.html">الحزم</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات الاتصال</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> +966 50 123 4567</li>
+                        <li><i class="fas fa-envelope"></i> info@dogcare.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>جميع الحقوق محفوظة &copy; 2024 DOG CARE</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
